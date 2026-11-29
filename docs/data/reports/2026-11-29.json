@@ -1,0 +1,55 @@
+{
+  "summary": "指定アカウントの直近投稿にセキュリティ話題はなく、期間内の新規公式注意喚起は確認できなかった。二次情報ではDrupalのCVE-2026-136716が2026-11-27にCISA KEVへ追加されたとあるが未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null をLatestで10件取得。返却は2026-11-29の個人的投稿のみでセキュリティ話題なし。それ以前の期間内投稿の有無は未確認。",
+    "official": "Web検索1回、閲覧3件。JPCERT週報2026-11-26は期間前で前回内容の範囲。CISA・Drupal.org等の公式ページは開いておらず、期間内の新規重大注意喚起は公式確認できていない。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-136716",
+      "title": "Drupal coreインストーラの追加脆弱性（CVE-2026-136716）",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "PHP"
+      ],
+      "summary": "二次情報では、SA-CORE-2026-017後も残るインストール状態で、到達可能なインストーラ経由の未認証乗っ取りが指摘されている。修正はSA-CORE-2026-019とされる。",
+      "reason": "二次情報は悪用中とし、CISAが2026-11-27にKEV追加、連邦期限2026-11-30としたと伝える。外部公開と認証不要が条件に見えるが、公式本文は未確認。ランサム利用は不明とされる。",
+      "affected": "二次情報では10.6.23未満、11.0.0以上11.3.23未満、11.4.0以上11.4.14未満。EOLは修正なし。インストーラ到達と特定の不完全状態が条件とされる。利用環境への該当は未判定。",
+      "check": "コア版、/core/install.phpの外部到達、user 1の想定外変更を確認。二次情報では脆弱状態は管理UIでは分からないとされる。該当断定はしない。",
+      "action": "二次情報の修正版は10.6.23、11.3.23、11.4.14。更新後にupdate.phpを実行しインストーラを遮断。侵害兆候があれば調査。公式アドバイザリでの再確認が必要。CISA期限は米国連邦機関向けで一般企業の義務ではない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "Skylance CISA KEV briefing 2026-11-27",
+          "url": "https://skylancesecurity.com/briefings/global-2026-11-27-cisa-kev-geoserver-drupal",
+          "kind": "参考"
+        },
+        {
+          "title": "Zero Day Feed CVE-2026-136716",
+          "url": "https://zerodayfeed.com/article/drupal-installer-flaw-cve-2026-136716-exploited-cisa-kev-november-2026",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T08:39:36.319Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 44609,
+    "outputTokens": 6939,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "ebd2dd807040a2eb6438997852246829f52465dc5d5c1bdb55e80a088e045880"
+}
