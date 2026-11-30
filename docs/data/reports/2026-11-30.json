@@ -1,0 +1,51 @@
+{
+  "summary": "指定アカウントの直近投稿に対象技術の脆弱性話題はなく、期間内の公式重大注意喚起は未確認。追跡中のDrupal CVE-2026-136716に新規の公式事実は確認できず継続。",
+  "coverage": {
+    "x": "from:k_koyanagi_null をLatestで1回検索。取得分は2026-11-30の経営・破産関連で、対象技術の脆弱性話題はなかった。それ以前やスレッド全文は未取得。",
+    "official": "Web検索1回とページ3件（JPCERT週報2026-11-26、二次CVE一覧の11/26と11/29）。週報は対象期間より前。Drupal公式SA、CISA、IPA、GitHub Advisoryは未参照。期間内の公式重大注意喚起は確認できず。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-136716",
+      "title": "Drupal coreのアクセスバイパス（CVE-2026-136716）",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "PHP",
+        "Drupal"
+      ],
+      "summary": "二次情報ではSA-CORE-2026-019のDrupal coreアクセスバイパスとして掲載。期間内の公式更新は未確認。",
+      "reason": "前回から継続。二次一覧は悪用掲載と表示するが、CISAや開発元ページは今回未確認。悪用の有無は未確認。外部公開や認証要否も未確認。",
+      "affected": "影響バージョンと成立条件は公式未確認。利用環境への該当は未判定。",
+      "check": "Drupal coreのバージョンと、インストーラや管理画面が外部から到達するかを台帳と実環境で照合。該当断定はしない。",
+      "action": "公式SA-CORE-2026-019の修正版有無を確認。暫定対策と侵害確認の要否は不明。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "CVEs published on 26 Nov 2026 | Resilience Intel",
+          "url": "https://news.resiliencesecurities.com/cve/date/2026-11-26",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T09:45:51.436Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 48958,
+    "outputTokens": 5205,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "f7531ccff8c6e491301e92969af3a11f155236c44c8a243ee65855e3396ad533"
+}

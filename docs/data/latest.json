@@ -1,44 +1,40 @@
 {
-  "summary": "指定アカウントの直近投稿にセキュリティ話題はなく、期間内の新規公式注意喚起は確認できなかった。二次情報ではDrupalのCVE-2026-136716が2026-11-27にCISA KEVへ追加されたとあるが未確認。",
+  "summary": "指定アカウントの直近投稿に対象技術の脆弱性話題はなく、期間内の公式重大注意喚起は未確認。追跡中のDrupal CVE-2026-136716に新規の公式事実は確認できず継続。",
   "coverage": {
-    "x": "from:k_koyanagi_null をLatestで10件取得。返却は2026-11-29の個人的投稿のみでセキュリティ話題なし。それ以前の期間内投稿の有無は未確認。",
-    "official": "Web検索1回、閲覧3件。JPCERT週報2026-11-26は期間前で前回内容の範囲。CISA・Drupal.org等の公式ページは開いておらず、期間内の新規重大注意喚起は公式確認できていない。"
+    "x": "from:k_koyanagi_null をLatestで1回検索。取得分は2026-11-30の経営・破産関連で、対象技術の脆弱性話題はなかった。それ以前やスレッド全文は未取得。",
+    "official": "Web検索1回とページ3件（JPCERT週報2026-11-26、二次CVE一覧の11/26と11/29）。週報は対象期間より前。Drupal公式SA、CISA、IPA、GitHub Advisoryは未参照。期間内の公式重大注意喚起は確認できず。"
   },
   "items": [
     {
       "id": "CVE-2026-136716",
-      "title": "Drupal coreインストーラの追加脆弱性（CVE-2026-136716）",
-      "priority": "今日確認",
-      "change": "新規",
+      "title": "Drupal coreのアクセスバイパス（CVE-2026-136716）",
+      "priority": "利用確認",
+      "change": "継続",
       "tags": [
-        "PHP"
+        "PHP",
+        "Drupal"
       ],
-      "summary": "二次情報では、SA-CORE-2026-017後も残るインストール状態で、到達可能なインストーラ経由の未認証乗っ取りが指摘されている。修正はSA-CORE-2026-019とされる。",
-      "reason": "二次情報は悪用中とし、CISAが2026-11-27にKEV追加、連邦期限2026-11-30としたと伝える。外部公開と認証不要が条件に見えるが、公式本文は未確認。ランサム利用は不明とされる。",
-      "affected": "二次情報では10.6.23未満、11.0.0以上11.3.23未満、11.4.0以上11.4.14未満。EOLは修正なし。インストーラ到達と特定の不完全状態が条件とされる。利用環境への該当は未判定。",
-      "check": "コア版、/core/install.phpの外部到達、user 1の想定外変更を確認。二次情報では脆弱状態は管理UIでは分からないとされる。該当断定はしない。",
-      "action": "二次情報の修正版は10.6.23、11.3.23、11.4.14。更新後にupdate.phpを実行しインストーラを遮断。侵害兆候があれば調査。公式アドバイザリでの再確認が必要。CISA期限は米国連邦機関向けで一般企業の義務ではない。",
+      "summary": "二次情報ではSA-CORE-2026-019のDrupal coreアクセスバイパスとして掲載。期間内の公式更新は未確認。",
+      "reason": "前回から継続。二次一覧は悪用掲載と表示するが、CISAや開発元ページは今回未確認。悪用の有無は未確認。外部公開や認証要否も未確認。",
+      "affected": "影響バージョンと成立条件は公式未確認。利用環境への該当は未判定。",
+      "check": "Drupal coreのバージョンと、インストーラや管理画面が外部から到達するかを台帳と実環境で照合。該当断定はしない。",
+      "action": "公式SA-CORE-2026-019の修正版有無を確認。暫定対策と侵害確認の要否は不明。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "Skylance CISA KEV briefing 2026-11-27",
-          "url": "https://skylancesecurity.com/briefings/global-2026-11-27-cisa-kev-geoserver-drupal",
-          "kind": "参考"
-        },
-        {
-          "title": "Zero Day Feed CVE-2026-136716",
-          "url": "https://zerodayfeed.com/article/drupal-installer-flaw-cve-2026-136716-exploited-cisa-kev-november-2026",
+          "title": "CVEs published on 26 Nov 2026 | Resilience Intel",
+          "url": "https://news.resiliencesecurities.com/cve/date/2026-11-26",
           "kind": "参考"
         }
       ]
     }
   ],
-  "date": "2026-11-29",
-  "generatedAt": "2026-11-29T08:39:36.319Z",
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T09:45:51.436Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 44609,
-    "outputTokens": 6939,
+    "inputTokens": 48958,
+    "outputTokens": 5205,
     "tools": {
       "web_search_calls": 4,
       "x_search_calls": 1,
@@ -51,5 +47,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "ebd2dd807040a2eb6438997852246829f52465dc5d5c1bdb55e80a088e045880"
+  "fingerprint": "f7531ccff8c6e491301e92969af3a11f155236c44c8a243ee65855e3396ad533"
 }
