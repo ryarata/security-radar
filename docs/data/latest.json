@@ -1,42 +1,97 @@
 {
-  "summary": "指定アカウントの直近投稿に対象技術の脆弱性話題はなく、期間内の公式重大注意喚起は未確認。追跡中のDrupal CVE-2026-136716に新規の公式事実は確認できず継続。",
+  "summary": "指定アカウントの期間内投稿にセキュリティ話題はなし。Drupal CVE-2026-136716は公式アドバイザリで確認したが公開は期間前で期間内更新は未確認。CISA KEVの2026-11-30追加分を補完。",
   "coverage": {
-    "x": "from:k_koyanagi_null をLatestで1回検索。取得分は2026-11-30の経営・破産関連で、対象技術の脆弱性話題はなかった。それ以前やスレッド全文は未取得。",
-    "official": "Web検索1回とページ3件（JPCERT週報2026-11-26、二次CVE一覧の11/26と11/29）。週報は対象期間より前。Drupal公式SA、CISA、IPA、GitHub Advisoryは未参照。期間内の公式重大注意喚起は確認できず。"
+    "x": "from:k_koyanagi_null since:2026-11-29 をLatestで1回検索し10件を確認。セキュリティ関連はなく雑談中心。全投稿の網羅や追加検索は未実施。",
+    "official": "Web検索1回の後、Drupal公式SA・CISA KEVカタログ・参考記事を計3件開いて照合。ベンダー個別ページの多くは未開封のため影響範囲などの一部は未確認。"
   },
   "items": [
     {
       "id": "CVE-2026-136716",
       "title": "Drupal coreのアクセスバイパス（CVE-2026-136716）",
-      "priority": "利用確認",
+      "priority": "今日確認",
       "change": "継続",
       "tags": [
         "PHP",
         "Drupal"
       ],
-      "summary": "二次情報ではSA-CORE-2026-019のDrupal coreアクセスバイパスとして掲載。期間内の公式更新は未確認。",
-      "reason": "前回から継続。二次一覧は悪用掲載と表示するが、CISAや開発元ページは今回未確認。悪用の有無は未確認。外部公開や認証要否も未確認。",
-      "affected": "影響バージョンと成立条件は公式未確認。利用環境への該当は未判定。",
-      "check": "Drupal coreのバージョンと、インストーラや管理画面が外部から到達するかを台帳と実環境で照合。該当断定はしない。",
-      "action": "公式SA-CORE-2026-019の修正版有無を確認。暫定対策と侵害確認の要否は不明。",
-      "verification": "未確認",
+      "summary": "公式SA-CORE-2026-019（2026-11-25）のアクセスバイパス。異常または不完全なインストール状態でインストーラ経由の乗っ取りが可能とされ、野生での悪用が明記されている。期間内の公式更新は確認されず。",
+      "reason": "未認証・外部からインストーラに到達できる条件でサイト乗っ取りにつながりうる。公式とCISA KEV（2026-11-27追加）で悪用が示されている。CISA期限は連邦機関向けであり一般企業の義務ではない。",
+      "affected": "公式記載は10.6.23未満、11.0.0以上11.3.23未満、11.4.0以上11.4.14未満。インストーラが遠隔アクセス可能で異常または不完全なインストール状態の場合。EOL版は修正対象外。セキュア済みとの公式記述はあるが、該当は個別確認が必要で影響なしとは断定できない。",
+      "check": "Drupalのバージョン、/core/install.phpの外部公開、インストール状態、user 1の予期しない変更をログで確認する。UIでは状態が分かりにくい場合がある。利用有無は未判定。",
+      "action": "10.6.23、11.3.23または11.4.14へ更新しupdate.phpを実行する。インストーラへのアクセスを遮断する。侵害の疑いがあれば公式の対応ガイドを参照する。",
+      "verification": "公式確認済み",
       "sources": [
         {
-          "title": "CVEs published on 26 Nov 2026 | Resilience Intel",
-          "url": "https://news.resiliencesecurities.com/cve/date/2026-11-26",
-          "kind": "参考"
+          "title": "Drupal core - Highly critical - Access bypass - SA-CORE-2026-019",
+          "url": "https://www.drupal.org/sa-core-2026-019",
+          "kind": "公式"
+        },
+        {
+          "title": "Known Exploited Vulnerabilities Catalog | CISA",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-125160",
+      "title": "TYPO3 CMSの情報漏えい（CVE-2026-125160）",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "PHP",
+        "TYPO3"
+      ],
+      "summary": "CISA KEVに2026-11-30追加。未認証の遠隔攻撃者によるアップロードストレージパス等の漏えいが示され、条件によりXSSにつながりうるとされる。",
+      "reason": "KEV掲載により悪用が確認されている。外部公開サイトで認証不要の情報漏えい。連邦向け期限は2026-12-14であり一般企業の義務ではない。",
+      "affected": "不明（ベンダーアドバイザリ本文は未確認）",
+      "check": "TYPO3 CMSの利用有無を確認し、公式アドバイザリでバージョンとForm Frameworkの該当を照合する。利用有無は未判定。",
+      "action": "ベンダー指示に従い緩和する。修正バージョンは未確認。侵害確認の要否は不明。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Known Exploited Vulnerabilities Catalog | CISA",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-61500",
+      "title": "Rejetto HFSのセッション偽造によるコード実行（CVE-2026-61500）",
+      "priority": "動向把握",
+      "change": "新規",
+      "tags": [
+        "Webサーバー"
+      ],
+      "summary": "CISA KEVに2026-11-30追加。弱いPRNGにより未認証でセッション署名鍵を復元し、管理者クッキー偽造からserver_code経由の任意コード実行が可能とされる。",
+      "reason": "KEVにより悪用が確認されている。認証不要でリモートから影響しうる。連邦向け期限は2026-12-03であり一般企業の義務ではない。",
+      "affected": "不明（リリースノート本文は未確認）",
+      "check": "Rejetto HTTP File Serverの利用有無と公開状況を確認する。利用有無は未判定。",
+      "action": "ベンダーの緩和策を確認する。参照先リリースの内容は未確認。侵害確認の要否は不明。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Known Exploited Vulnerabilities Catalog | CISA",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        },
+        {
+          "title": "HFS v3.2.1 release note link from CISA",
+          "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+          "kind": "公式"
         }
       ]
     }
   ],
-  "date": "2026-11-30",
-  "generatedAt": "2026-11-30T09:45:51.436Z",
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-01T17:17:58.553Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 48958,
-    "outputTokens": 5205,
+    "inputTokens": 72431,
+    "outputTokens": 11663,
     "tools": {
-      "web_search_calls": 4,
+      "web_search_calls": 5,
       "x_search_calls": 1,
       "x_posts_fetched": 10,
       "x_users_fetched": 0,
@@ -47,5 +102,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "f7531ccff8c6e491301e92969af3a11f155236c44c8a243ee65855e3396ad533"
+  "fingerprint": "a8f940e2a7c9f1a57bf593fca483210d65deedea0035d0e4df6d7c4705df97f2"
 }
