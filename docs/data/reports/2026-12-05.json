@@ -1,0 +1,153 @@
+{
+  "summary": "指定Xにセキュリティ話題はなく、期間内で一次記録を確認できたのはRails gemの未認証SQLiのみ。他は集約サイト記載で公式本文は未確認。前回3件の期間内更新は今回の検索では未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null のLatest 10件（2026-12-05朝中心）のみ。セキュリティ関連なし。12-03から12-04の全投稿は取得上限のため未確認。",
+    "official": "Web検索1回、ページ3件。CVE-2026-77432はRadar掲載のGitHub CNA記録とGHSA URLまで。JPCERT/CC・IPA・CISA原典・各ベンダー告知本文は未取得。Rackは資料間で公開日が不一致のため未採用。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-77432",
+      "title": "activity_notificationの未認証SQLインジェクション（CVE-2026-77432）",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "Ruby",
+        "Rails"
+      ],
+      "summary": "一括通知APIがcustom_filterを生SQLへ渡し、未認証で改ざん・削除・情報取得が可能とされる。2.7.0で修正と記載。",
+      "reason": "2026-12-04公開。認証不要。二次情報のCISA SSVCは公開エクスプロイトコードあり・自動化可。実環境の悪用観測とKEV掲載は未確認。",
+      "affected": "activity_notification 2.7.0未満。open_all/destroy_allへ未認証到達できる場合。利用環境への該当は未判定。",
+      "check": "Gemfile.lockでバージョンを確認し、当該bulk APIが外部から未認証で到達できるかを見る。",
+      "action": "2.7.0へ更新。到達可能なら不正な一括更新・削除・参照のログ確認を検討。未使用でも影響なしとは断定しない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "GHSA-h5xx-m7vj-5vg2",
+          "url": "https://github.com/simukappu/activity_notification/security/advisories/GHSA-h5xx-m7vj-5vg2",
+          "kind": "公式"
+        },
+        {
+          "title": "activity_notification v2.7.0",
+          "url": "https://github.com/simukappu/activity_notification/releases/tag/v2.7.0",
+          "kind": "公式"
+        },
+        {
+          "title": "Cloudflare Radar CVE-2026-77432",
+          "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-77432",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-77526",
+      "title": "FacturaScriptsのパストラバーサルによる任意ファイル書き込み（CVE-2026-77526）",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "PHP"
+      ],
+      "summary": "アップロードファイル名経由でMyFiles外へ書き込め、RCEにつながるとされる。",
+      "reason": "集約サイトでは2026-12-04のCRITICAL。認証要否・悪用・修正版の一次確認はできていない。",
+      "affected": "Composerパッケージ facturascripts/facturascripts。影響バージョンは不明。該当は未判定。",
+      "check": "composer.lockに当該パッケージがあるかと、アップロード機能の公開範囲を確認する。",
+      "action": "修正版は不明。開発元告知の確認が必要。侵害確認の要否は利用有無が分かるまで未判定。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "OX.Radar Open-Source Package CVEs",
+          "url": "https://www.ox.security/ox-radar/cves/packages/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144616",
+      "title": "axiosのURL結合バイパス（CVE-2026-144616）",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "JavaScript",
+        "Node",
+        "npm"
+      ],
+      "summary": "combineURLs()でallowAbsoluteUrlsを回避し、外部ホストへブラウザリクエストを向けられるとされる。",
+      "reason": "広く使われるHTTPクライアント。集約サイトは2026-12-04・MEDIUM。悪用と上流の新規性は未確認。",
+      "affected": "集約情報では0.36.0未満および1.xの1.22.0未満。公式範囲は未確認。該当は未判定。",
+      "check": "package-lock.json等でaxiosのバージョンと、絶対URL許可の利用箇所を確認する。",
+      "action": "公式の修正版は未確認。集約情報では0.36.0または1.22.0以降とされる。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "OX.Radar Open-Source Package CVEs",
+          "url": "https://www.ox.security/ox-radar/cves/packages/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142650",
+      "title": "LaravelのPostgreSQLクエリ文法におけるSQLインジェクション（CVE-2026-142650）",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "PHP",
+        "Laravel"
+      ],
+      "summary": "PostgreSQLのクエリ文法でSQLインジェクションが可能とされる。",
+      "reason": "集約サイトは2026-12-03・MEDIUM。対象期間開始時刻以降の公開かは時刻不明のため未確認。悪用は未確認。",
+      "affected": "laravel/framework。バージョンと認証要否は不明。PostgreSQL利用が条件とされるが公式条件は未確認。該当は未判定。",
+      "check": "composer.lockのlaravel/frameworkと、DBがPostgreSQLかを確認する。",
+      "action": "修正版は不明。公式アドバイザリの確認が必要。影響なしとは断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "OX.Radar Open-Source Package CVEs",
+          "url": "https://www.ox.security/ox-radar/cves/packages/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144304",
+      "title": "certifiのemSignルート証明書削除（CVE-2026-144304）",
+      "priority": "動向把握",
+      "change": "新規",
+      "tags": [
+        "Python",
+        "PyPI"
+      ],
+      "summary": "certifiからemSignルート証明書が削除されたとされる。信頼ストア変更であり、コード実行の報告は今回確認していない。",
+      "reason": "集約サイトは2026-12-03・CRITICAL。公開時刻と悪用状況、削除の影響範囲は一次情報未確認。",
+      "affected": "PyPIのcertifi。影響バージョンは不明。emSign証明書に依存するHTTPS通信がある場合に関係しうる。該当は未判定。",
+      "check": "依存関係のcertifiバージョンと、emSign発行証明書への依存有無を確認する。",
+      "action": "対応版は不明。接続失敗が出る環境では証明書依存を確認する。侵害確認の要否は不明。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "OX.Radar Open-Source Package CVEs",
+          "url": "https://www.ox.security/ox-radar/cves/packages/",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T08:57:40.024Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 40057,
+    "outputTokens": 10237,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "61e3a088c67b46bd114c175a9497a9820ba9a3a0821b44f7ed78472b837bad5b"
+}
