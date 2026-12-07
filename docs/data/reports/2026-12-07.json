@@ -1,0 +1,27 @@
+{
+  "summary": "対象期間の@k_koyanagi_null投稿からセキュリティ話題は見つからず、1回のWeb検索でも2026-12-05以降の新規公式注意喚起は確認できなかった。前回3件の更新有無は未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null since:2026-12-05 until:2026-12-08 をLatestで1回・上限10件。返却は2026-12-07の雑談のみで、CVEや製品脆弱性の言及はなし。12-05〜12-06分は結果に含まれず未取得。スレッド全文は未取得。",
+    "official": "Web検索1回。ヒットは2026-11のRuby関連記事とそれ以前のJPCERT注意喚起が中心で、対象期間の新規公式公表は確認できず。ページは未オープン。前回のCVE-2026-77432、CVE-2026-144293、CVE-2026-144294は今回未照合のため更新・悪用状況は未確認。"
+  },
+  "items": [],
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T09:44:00.008Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 17866,
+    "outputTokens": 2811,
+    "tools": {
+      "web_search_calls": 1,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}
