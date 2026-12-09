@@ -1,0 +1,144 @@
+{
+  "summary": "XでMicrosoftのASP.NET RCEとExchange脆弱性が話題となり公式で照合。Exchangeは悪用検出を確認。JPCERT週次からWP RocketとTeamCityの悪用関連を確認。前回JP1は再確認できず項目外。一部詳細は未開封のため未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null since:2026-12-07でLatest10件を検索。Microsoft脆弱性の引用投稿を確認。非関連投稿が多く、他期間・他アカウントは対象外。",
+    "official": "Web検索を実施しJPCERT/CC Weekly Reportを開封。X話題のCVEはMicrosoft公式ページの検索結果と1件の開封で照合。ベンダー全文・CISA・IPA個別・影響バージョン詳細の多くは未確認。追加探索はしていない。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-142748",
+      "title": "ASP.NET（.NET Framework）のコードインジェクションによるRCE",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "Webサーバー",
+        "OS"
+      ],
+      "summary": "2026-12-08公開。ASP.NETの動的コンパイルで、リクエストパスの細工文字により生成ソースへコードが注入され、特定条件下で未認証の任意コード実行につながる可能性。",
+      "reason": "外部公開のASP.NET環境で影響が大きい。Microsoftが更新を強く推奨。本確認範囲の公式記述に野外悪用の記載はなし。",
+      "affected": "ASP.NET on .NET Framework。正確な影響バージョン範囲は不明で公式アドバイザリ確認が必要。動的コンパイルを伴うリクエスト処理が条件。",
+      "check": "Windows上の.NET Framework版ASP.NET/IISアプリの有無、適用済み更新、動的コンパイルの利用を確認。該当は環境依存で未判定。",
+      "action": "最新の.NET Frameworkセキュリティ更新を適用し再起動。関連サードパーティも修正版へ。WAF緩和は補完であり代替不可。公開時は異常リクエストのログ確認を検討。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Addressing CVE-2026-142748: upgrade guidance and Azure WAF mitigations",
+          "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+          "kind": "公式"
+        },
+        {
+          "title": "Microsoft Security Update Guide CVE-2026-142748",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145693",
+      "title": "Microsoft Exchange ServerのOWAなりすまし脆弱性",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "認証",
+        "Webサーバー"
+      ],
+      "summary": "ExchangeのOWAで、細工メールをユーザーが閲覧するとセッション内でスクリプトが実行され、なりすまし等につながる。悪用が検出されている。",
+      "reason": "MSRCがExploitation Detectedと公表。認証不要のメール送信でトリガーし得る。オンプレ利用者は優先。CISA警告の有無は本調査で未確認。",
+      "affected": "Exchange Server Subscription Edition。Exchange Onlineは影響なし。サポート終了の古い版は恒久的に脆弱とされる。詳細条件は公式参照。",
+      "check": "オンプレExchangeの利用とOWA公開、Emergency Mitigationの適用状況を確認。該当は未判定。",
+      "action": "Microsoft案内の緩和適用または更新。悪用検出のため不審メールとOWA操作の確認を検討。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "CVE-2026-145693 Security Update Guide",
+          "url": "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2026-145693",
+          "kind": "公式"
+        },
+        {
+          "title": "Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+          "kind": "公式"
+        },
+        {
+          "title": "December 2026 Early Security Updates",
+          "url": "https://msrc.microsoft.com/update-guide/releaseNote/Dec-2026",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-125812",
+      "title": "WordPressプラグインWP Rocketのディレクトリトラバーサル",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "PHP",
+        "WordPress"
+      ],
+      "summary": "WP Rocketにディレクトリトラバーサルがあり、開発者が悪用の試みを確認している。修正版への更新で解決するとされる。",
+      "reason": "JPCERT/CCが悪用報告ありとして週次に掲載。WordPressでプラグイン利用時にファイル参照のリスク。",
+      "affected": "影響バージョンは不明。修正済み版で解決するとJPCERT概要に記載。",
+      "check": "WordPressのプラグイン一覧でWP Rocketの有無とバージョンを確認。利用有無は未判定。",
+      "action": "開発者アドバイザリに従い修正版へ更新。試みがあるため異常アクセスやファイル変化の確認を検討。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "JPCERT/CC Weekly Report 2026-12-09",
+          "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html",
+          "kind": "公式"
+        },
+        {
+          "title": "WP Rocket security advisory CVE-2026-125812",
+          "url": "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-136858",
+      "title": "JetBrains TeamCityオンプレミス版の認証回避",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "認証"
+      ],
+      "summary": "TeamCityオンプレミス版に認証回避の脆弱性。JPCERT/CCは悪用を試みる通信の観測情報を確認している。",
+      "reason": "認証を回避され得るため、外部公開時のリスクが高い。悪用試みの情報が公表されている。",
+      "affected": "オンプレミス版。影響バージョンは不明。修正済み版への更新で解決するとされる。",
+      "check": "TeamCityオンプレの導入有無、外部公開、バージョンを確認。該当は未判定。",
+      "action": "開発者情報に従い修正版へ更新。公開インスタンスは認証失敗や不正アクセスのログを確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "JPCERT/CC Weekly Report 2026-12-09",
+          "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html",
+          "kind": "公式"
+        },
+        {
+          "title": "JetBrains TeamCity blog CVE-2026-136858",
+          "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+          "kind": "公式"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T12:39:22.307Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 86705,
+    "outputTokens": 14034,
+    "tools": {
+      "web_search_calls": 5,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "f124c709e64a6d8a2e2f10be048ace898c12e811c7088c63f952bd5e9fcdd8d9"
+}
