@@ -1,34 +1,80 @@
 {
-  "summary": "XでMicrosoftのASP.NET RCEとExchange脆弱性が話題となり公式で照合。Exchangeは悪用検出を確認。JPCERT週次からWP RocketとTeamCityの悪用関連を確認。前回JP1は再確認できず項目外。一部詳細は未開封のため未確認。",
+  "summary": "2026-12-09公開のApache HTTP Server 2.4.72で、条件付きRCEを含む複数CVEが修正された。ASP.NETのCVE-2026-142748は同日CISA KEV追加で悪用確認。Exchangeは継続。WP RocketとTeamCityの期間内更新は未確認。",
   "coverage": {
-    "x": "from:k_koyanagi_null since:2026-12-07でLatest10件を検索。Microsoft脆弱性の引用投稿を確認。非関連投稿が多く、他期間・他アカウントは対象外。",
-    "official": "Web検索を実施しJPCERT/CC Weekly Reportを開封。X話題のCVEはMicrosoft公式ページの検索結果と1件の開封で照合。ベンダー全文・CISA・IPA個別・影響バージョン詳細の多くは未確認。追加探索はしていない。"
+    "x": "from:k_koyanagi_nullをLatestで1回検索し10件を確認。セキュリティ関連はApache CVEのRT（CVE-2026-130807言及）のみ。RT全文・スレッドは未取得。",
+    "official": "Web検索1回とページ3件（Apache公式、CISA注意喚起、GitHub Advisory）を確認。JPCERT/CC・IPA・MSRC本文、WP Rocket、TeamCityの期間内更新は未確認。"
   },
   "items": [
+    {
+      "id": "CVE-2026-137827",
+      "title": "Apache HTTP Server mod_http2の条件付きRCE",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "Apache",
+        "Webサーバー"
+      ],
+      "summary": "2026-12-09公開の2.4.72で修正。mod_http2の同期不足によりヒープ破損や子プロセス停止、条件次第でRCEの可能性。",
+      "reason": "未認証のリモート到達で、HTTP/2とクライアント逆引きを使う公開サーバーが対象になり得る。悪用の公式確認はなし。",
+      "affected": "2.4.17〜2.4.71。HTTP/2有効かつRequire hostやHostnameLookups On等の逆引き構成。利用有無は未判定。",
+      "check": "httpd -vと、HTTP/2およびHostnameLookups/Require hostの有無を設定から確認する。該当断定はしない。",
+      "action": "2.4.72へ更新。侵害確認の要否は環境依存で未判定。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Apache HTTP Server 2.4 vulnerabilities",
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-130807",
+      "title": "Apache HTTP Server mod_sslのHTTP/2経由UAF",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "Apache",
+        "Webサーバー"
+      ],
+      "summary": "HTTP/2接続で処理中にTLSプロトコルエラーを送ると、mod_sslのuse-after-freeで子プロセス停止、または任意コード実行の可能性。",
+      "reason": "X上のRTで指摘。公式はimportant。未認証。悪用状況は公式ページに記載なしで未確認。",
+      "affected": "2.4.17〜2.4.71の全プラットフォーム。HTTP/2利用時。利用有無は未判定。",
+      "check": "バージョンとmod_ssl、HTTP/2の有効状態を確認する。外部公開の有無も併せて見る。",
+      "action": "2.4.72へ更新。暫定回避の公式手順は今回の確認範囲では不明。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Apache HTTP Server 2.4 vulnerabilities",
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+          "kind": "公式"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-142748",
       "title": "ASP.NET（.NET Framework）のコードインジェクションによるRCE",
       "priority": "今日確認",
-      "change": "新規",
+      "change": "更新",
       "tags": [
-        "Webサーバー",
-        "OS"
+        "ASP.NET",
+        ".NET"
       ],
-      "summary": "2026-12-08公開。ASP.NETの動的コンパイルで、リクエストパスの細工文字により生成ソースへコードが注入され、特定条件下で未認証の任意コード実行につながる可能性。",
-      "reason": "外部公開のASP.NET環境で影響が大きい。Microsoftが更新を強く推奨。本確認範囲の公式記述に野外悪用の記載はなし。",
-      "affected": "ASP.NET on .NET Framework。正確な影響バージョン範囲は不明で公式アドバイザリ確認が必要。動的コンパイルを伴うリクエスト処理が条件。",
-      "check": "Windows上の.NET Framework版ASP.NET/IISアプリの有無、適用済み更新、動的コンパイルの利用を確認。該当は環境依存で未判定。",
-      "action": "最新の.NET Frameworkセキュリティ更新を適用し再起動。関連サードパーティも修正版へ。WAF緩和は補完であり代替不可。公開時は異常リクエストのログ確認を検討。",
+      "summary": "動的コンパイル処理で、細工したリクエストパスにより未認証の任意コード実行が可能とされる。",
+      "reason": "2026-12-09にCISA KEVへ追加され、悪用の証拠に基づく。外部公開アプリが対象になり得る。",
+      "affected": "ASP.NET動的コンパイルを使う.NET Framework。影響バージョンの詳細は今回未確認。利用有無は未判定。",
+      "check": "公開ASP.NETアプリの有無と、ベンダー更新ガイド上の対象製品を照合する。該当は未判定。",
+      "action": "ベンダー指示の緩和と修正を適用。KEV期限は米連邦機関向けであり一般企業の義務ではない。侵害確認要否は未判定。",
       "verification": "公式確認済み",
       "sources": [
         {
-          "title": "Addressing CVE-2026-142748: upgrade guidance and Azure WAF mitigations",
-          "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+          "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
           "kind": "公式"
         },
         {
-          "title": "Microsoft Security Update Guide CVE-2026-142748",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "title": "GitHub Advisory GHSA-w9qr-77fg-vpph",
+          "url": "https://github.com/advisories/GHSA-w9qr-77fg-vpph",
           "kind": "公式"
         }
       ]
@@ -37,99 +83,62 @@
       "id": "CVE-2026-145693",
       "title": "Microsoft Exchange ServerのOWAなりすまし脆弱性",
       "priority": "今日確認",
-      "change": "新規",
+      "change": "継続",
       "tags": [
-        "認証",
-        "Webサーバー"
-      ],
-      "summary": "ExchangeのOWAで、細工メールをユーザーが閲覧するとセッション内でスクリプトが実行され、なりすまし等につながる。悪用が検出されている。",
-      "reason": "MSRCがExploitation Detectedと公表。認証不要のメール送信でトリガーし得る。オンプレ利用者は優先。CISA警告の有無は本調査で未確認。",
-      "affected": "Exchange Server Subscription Edition。Exchange Onlineは影響なし。サポート終了の古い版は恒久的に脆弱とされる。詳細条件は公式参照。",
-      "check": "オンプレExchangeの利用とOWA公開、Emergency Mitigationの適用状況を確認。該当は未判定。",
-      "action": "Microsoft案内の緩和適用または更新。悪用検出のため不審メールとOWA操作の確認を検討。",
-      "verification": "公式確認済み",
-      "sources": [
-        {
-          "title": "CVE-2026-145693 Security Update Guide",
-          "url": "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2026-145693",
-          "kind": "公式"
-        },
-        {
-          "title": "Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693",
-          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
-          "kind": "公式"
-        },
-        {
-          "title": "December 2026 Early Security Updates",
-          "url": "https://msrc.microsoft.com/update-guide/releaseNote/Dec-2026",
-          "kind": "公式"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-125812",
-      "title": "WordPressプラグインWP Rocketのディレクトリトラバーサル",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
-        "PHP",
-        "WordPress"
-      ],
-      "summary": "WP Rocketにディレクトリトラバーサルがあり、開発者が悪用の試みを確認している。修正版への更新で解決するとされる。",
-      "reason": "JPCERT/CCが悪用報告ありとして週次に掲載。WordPressでプラグイン利用時にファイル参照のリスク。",
-      "affected": "影響バージョンは不明。修正済み版で解決するとJPCERT概要に記載。",
-      "check": "WordPressのプラグイン一覧でWP Rocketの有無とバージョンを確認。利用有無は未判定。",
-      "action": "開発者アドバイザリに従い修正版へ更新。試みがあるため異常アクセスやファイル変化の確認を検討。",
-      "verification": "公式確認済み",
-      "sources": [
-        {
-          "title": "JPCERT/CC Weekly Report 2026-12-09",
-          "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html",
-          "kind": "公式"
-        },
-        {
-          "title": "WP Rocket security advisory CVE-2026-125812",
-          "url": "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/",
-          "kind": "公式"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-136858",
-      "title": "JetBrains TeamCityオンプレミス版の認証回避",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
+        "Exchange",
         "認証"
       ],
-      "summary": "TeamCityオンプレミス版に認証回避の脆弱性。JPCERT/CCは悪用を試みる通信の観測情報を確認している。",
-      "reason": "認証を回避され得るため、外部公開時のリスクが高い。悪用試みの情報が公表されている。",
-      "affected": "オンプレミス版。影響バージョンは不明。修正済み版への更新で解決するとされる。",
-      "check": "TeamCityオンプレの導入有無、外部公開、バージョンを確認。該当は未判定。",
-      "action": "開発者情報に従い修正版へ更新。公開インスタンスは認証失敗や不正アクセスのログを確認。",
+      "summary": "細工メールをOWAで閲覧するとセッション内でスクリプトが実行され、そのユーザーとしてメール参照や送信につながり得る。",
+      "reason": "前回時点で悪用検出済み。今回のCISA追加6件には含まれず、期間内の新たな公式事実は未確認。",
+      "affected": "ExchangeのOWA。影響バージョンは今回未確認。閲覧が条件。利用有無は未判定。",
+      "check": "Exchange/OWAの利用と、ベンダー更新ガイドの対象を確認する。該当断定はしない。",
+      "action": "ベンダー緩和策を適用し、恒久更新の有無を公式で確認。侵害確認要否は未判定。CISA期限を一般企業の義務としない。",
       "verification": "公式確認済み",
       "sources": [
         {
-          "title": "JPCERT/CC Weekly Report 2026-12-09",
-          "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html",
+          "title": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-131530",
+      "title": "Cisco Secure Email Gatewayの未認証RCE",
+      "priority": "動向把握",
+      "change": "新規",
+      "tags": [
+        "メール",
+        "認証"
+      ],
+      "summary": "Anti-Spamのヘッダ解析で、細工したSMTPヘッダにより基盤OS上でroot権限のコマンド実行につながり得る。",
+      "reason": "2026-12-09にCISA KEVへ追加され悪用確認。典型的なWebアプリ基盤ではないが、メール境界で未認証・外部到達。",
+      "affected": "Cisco AsyncOSのSecure Email Gateway。影響バージョンは今回未確認。利用有無は未判定。",
+      "check": "当該製品の有無とインターネット露出を資産から確認する。該当は未判定。",
+      "action": "ベンダー緩和策を適用。KEV期限は米連邦機関向けであり一般企業の義務ではない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
           "kind": "公式"
         },
         {
-          "title": "JetBrains TeamCity blog CVE-2026-136858",
-          "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+          "title": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
           "kind": "公式"
         }
       ]
     }
   ],
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-09T12:39:22.307Z",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-10T15:18:19.925Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 86705,
-    "outputTokens": 14034,
+    "inputTokens": 51349,
+    "outputTokens": 7462,
     "tools": {
-      "web_search_calls": 5,
+      "web_search_calls": 4,
       "x_search_calls": 1,
       "x_posts_fetched": 10,
       "x_users_fetched": 0,
@@ -140,5 +149,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "f124c709e64a6d8a2e2f10be048ace898c12e811c7088c63f952bd5e9fcdd8d9"
+  "fingerprint": "3cf1a3a15f4d5bee281a4abd846e4c79815206de9163370b5f35759ac79d7868"
 }
