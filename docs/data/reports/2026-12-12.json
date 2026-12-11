@@ -1,0 +1,146 @@
+{
+  "summary": "対象期間の確認事項は、GitHubの5月事案の12月10日最終報告（社内約4300リポジトリ、一部法人顧客の運用情報）、はてなブログのSSRF悪用によるセッション情報等の漏えい、既知のASP.NET RCE（CVE-2026-142748）の悪用確認と修正案内。前回のCiscoとExchangeはKEV掲載または悪用確認の記載があり更新。Apache HTTP Serverの前回2件は本検索で新規公式更新を確認できず、件数上限のため項目外。IPAが言及したCVE-2026-105519の製品詳細は未確認。利用環境への該当は未判定。",
+  "coverage": {
+    "x": "from:k_koyanagi_null をLatestで1回（上限10件）検索。返却は2026-12-11の投稿が中心で、セキュリティ関連はGitHub事案のRTとはてなブログ告知のRT。スレッド全文は未取得。12月9〜10日分が10件に入らなかった可能性があり、この範囲外は未確認。",
+    "official": "Web検索結果と、GitHub公式ブログ、はてな公式告知、CISAのASP.NET注意の3ページを確認。CISA KEV（12月9日）とIPAのMicrosoftページは検索抜粋で照合。Microsoft MSRC本文、JPCERT個別注意、Cisco・Apache・CVE-2026-105519の製品ページは未開封。"
+  },
+  "items": [
+    {
+      "id": "GITHUB-2026-05-INCIDENT",
+      "title": "GitHub 2026年5月事案の最終報告と一部法人顧客情報",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "認証",
+        "サプライチェーン"
+      ],
+      "summary": "2026-12-10、GitHubが5月事案の調査完了を公表。社員端末の悪意あるNx Console v18.95.0経由でCLIのOAuthトークンが盗まれ、社内リポジトリ約4300件が複製された。顧客の企業・組織・リポジトリ内データへのアクセス痕跡はないとする一方、社内リポジトリに顧客提供の運用・管理情報（氏名や業務連絡先を含む場合あり）が限定的に含まれ、同日に対象の法人顧客へ通知した。",
+      "reason": "新規侵入ではなく5月事案の影響確定。顧客リポジトリ侵害は公式に否定されているが、通知対象には連絡先等が含まれる。広く悪用中の新規CVEではない。",
+      "affected": "GitHub社内リポジトリと、そこに含まれた一部法人顧客の提供情報。顧客ホスト上のデータは公式に影響なしとされるが、自組織が通知対象かは未判定。GHESは5月に署名鍵が露出。Nx Console v18.95.0を導入した開発端末も確認対象。",
+      "check": "組織の指定セキュリティ連絡先にGitHub Securityからの12月10日通知があるか確認。GHESは5月26日案内のGPG公開鍵ローテーション実施有無を確認。開発端末にNx Console v18.95.0が導入されたか確認。該当は未判定。",
+      "action": "通知があればその案内に従う。未通知ならGitHubは当該アカウントの顧客提供情報を特定していないとしている。GHESは既公開の鍵ローテーション案内を未実施なら実施。該当拡張の導入端末は関連認証情報のローテーションを検討。侵害の有無は断定しない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Update on the May 2026 GitHub security incident",
+          "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "HATENA-BLOG-SSRF-20261211",
+      "title": "はてなブログの外部URL取得機能を悪用したSSRFとアカウント不正利用",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "認証",
+        "SSRF"
+      ],
+      "summary": "はてなが2026-12-11に公表。はてなブログの外部URL取得機能で内部向け接続の遮断を回避され、12月6日夜から内部通信情報（セッション情報を含む場合あり）が読み取られた。なりすまし利用128名、下書き等の読み出し、従業員管理画面の閲覧を確認。パスワードとカード番号は含まれないとする。機能は12月8日に修正済み。",
+      "reason": "実害が確認されたSSRF。セッション情報だけでなりすまし可能だった。自前のURL取得機能を持つWebアプリにとって同種の不備の点検材料。一般向けライブラリのCVEではない。",
+      "affected": "はてなブログ等のはてなサービス利用者。通信情報の読み取りおそれ最大18835名、下書き読み出し最大2170名等（12月11日時点、区分は重複あり）。自社システムの該当は未判定。",
+      "check": "はてなからcs@hatena.ne.jpの連絡があるか、記事・プロフィール・外部連携・メール通知に身に覚えのない変更がないかを確認。ログアウト措置を受けたことだけでは漏えい対象とは限らない。自社アプリでは外部URL取得が内部アドレスへ到達できないかを別途確認。",
+      "action": "はてな側の修正は12月8日実施済み。パスワード変更は必須ではないが、不正操作が疑われれば窓口へ連絡。便乗詐欺に注意。自社機能の修正版や暫定遮断の要否は本調査では未確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "はてなブログの脆弱性を悪用した不正アクセスに関するお詫びとご報告",
+          "url": "https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "title": "ASP.NET（.NET Framework）の未認証コードインジェクションRCE",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "Webサーバー",
+        "認証"
+      ],
+      "summary": "IIS上のASP.NETで、細工したHTTPリクエストにより未認証の任意コード実行が可能とされる（NemesIIS）。CISAは12月9日にKEVへ追加し、12月10日にインターネット公開のIISを優先した即時修正を呼びかけた。前回時点の概要に、悪用確認と修正・暫定策の公式案内が加わった。",
+      "reason": "未認証・外部公開でRCEに至り得るとされ、CISAが悪用を根拠にKEV掲載。インターネット向けIISでは優先度が高い。CISAの連邦機関向け期限は一般企業の義務ではない。",
+      "affected": "Windowsの版に応じた.NET Framework 3.5、4.6.2、4.7、4.7.1、4.7.2、4.8、4.8.1上のASP.NET。既定構成を含む。依存する第三者アプリもランタイムの影響を受け得る。自環境の該当は未判定。",
+      "check": "インターネット公開のIISと、導入済み.NET Frameworkの版、2026-12-08のセキュリティ更新の適用と再起動後の版を確認。WAF・リバースプロキシ・IISログ（HTTPERR含む）で、URLパスに符号化された引用符や異常な区切りを含む要求がないか見る。",
+      "action": "12月8日の.NET Framework更新を適用して再起動する。当面は既知の攻撃を遮るWAFは暫定策であり修正の代替ではない。公開または露出の可能性があるサーバーでは、修正後にASP.NETのmachine keyをローテーションしてIISを再起動する。侵害の有無は断定せず、異常ログがあれば調査する。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Critical Vulnerability Impacting ASP.NET and .NET Framework Requires Immediate Patching",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
+          "kind": "公式"
+        },
+        {
+          "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-131530",
+      "title": "Cisco Secure Email Gatewayの未認証RCE",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "認証"
+      ],
+      "summary": "Anti-Spamのヘッダ解析で、細工したSMTPヘッダにより基盤OS上でroot権限のコマンド実行につながり得るとされる既知の問題。2026-12-09、CISAが悪用根拠でKEVへ追加した。製品修正の有無や版は本調査では未確認。",
+      "reason": "未認証でメール境界に到達し得るRCEで、CISAが悪用を確認してカタログ化した。連邦機関の対応期限は一般企業の義務ではない。",
+      "affected": "Cisco Secure Email Gatewayの該当版。正確な版と認証不要で到達する条件の公式詳細は未開封のため不明。自環境の該当は未判定。",
+      "check": "同製品の利用有無、外部からSMTPを受ける構成か、ベンダーアドバイザリ上の修正版適用状況を確認する。本調査ではアドバイザリ本文を開いていない。",
+      "action": "利用時はベンダー修正の適用を優先。修正版番号と暫定対策、侵害確認手順は本調査では不明。利用がなければ本件だけでは対応対象と断定しない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145693",
+      "title": "Microsoft Exchange ServerのOWAなりすまし",
+      "priority": "利用確認",
+      "change": "更新",
+      "tags": [
+        "認証"
+      ],
+      "summary": "細工メールをOWAで閲覧するとセッション内でスクリプトが実行され、そのユーザーとしてメール参照や送信につながり得るとされる既知の問題。IPAの12月11日更新は、Microsoftが悪用を確認済みとし、修正は12月の月例セキュリティ更新に含まれていないと記載している。",
+      "reason": "メール閲覧を起点にユーザー権限で操作され得る。悪用確認の公表がある一方、月例に修正がないため追跡が必要。認証済みユーザーの操作が条件で、未認証RCEとは異なる。",
+      "affected": "Microsoft Exchange ServerのOWA。影響版と修正の提供状況の詳細は本調査では未確認。自環境の該当は未判定。",
+      "check": "ExchangeとOWAの利用有無、Microsoftの個別案内や定例外更新の有無を確認する。IPA記載の範囲を超える回避策は未確認。",
+      "action": "月例への包含を前提にしない。Microsoftの案内を確認し、提供されれば適用する。暫定対策と侵害確認手順は本調査では不明。影響なしとは断定しない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Microsoft 製品の脆弱性対策について(2026年12月)",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/1209-ms.html",
+          "kind": "公式"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-11T16:18:46.576Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 60023,
+    "outputTokens": 7817,
+    "tools": {
+      "web_search_calls": 5,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "1fe1be0c639d93bb930c1e0383c3e71fda32169d8ee72cdde2b5ba471bdf6a94"
+}
