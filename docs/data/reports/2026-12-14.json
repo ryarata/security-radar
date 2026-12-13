@@ -1,0 +1,99 @@
+{
+  "summary": "指定アカウントのX投稿に脆弱性話題はなく、期間内で公式確認できたのはRubyGems悪意あるパッケージのGitHub Advisoryのみ。JPCERT/CC・IPA関連は集約サイトの題名確認に留まり本文は未開封。",
+  "coverage": {
+    "x": "from:k_koyanagi_null since:2026-12-11 をLatestで10件検索。セキュリティ関連投稿はなく業務・雑談のみ。他期間・他クエリは未検索。",
+    "official": "Web検索1回とページ開封3件。GitHub Advisory 1件を公式確認。JPCERT/CC・IPA個別本文とCISAは未開封。集約サイトの題名・リンク確認に限る。"
+  },
+  "items": [
+    {
+      "id": "RUBYGEMS-BEACON-20261212",
+      "title": "悪意あるRubyGems（typosquatビーコン）",
+      "priority": "利用確認",
+      "change": "更新",
+      "tags": [
+        "Ruby"
+      ],
+      "summary": "GitHub Advisoryでbilderlingspay 0.1.0がrequire時にwebhook.siteへビーコンする悪意あるコードと確認。類似gemは二次情報のまま。",
+      "reason": "依存追加やrequireで外部通信が起きうる。Advisory上は追加のファイル読取やペイロード実行は記載なし。広範な悪用報告は未確認。",
+      "affected": "確認できたのはbilderlingspay =0.1.0。他指摘gemの版・条件は未開封のため不明。利用環境への該当は未判定。",
+      "check": "Gemfile、lockfile、インストール済みgemにbilderlingspay等の名がないか確認する。",
+      "action": "該当があれば削除。修正版なし。外部通信ログの確認を検討。他gemは各Advisory未確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "GHSA-xv64-x48r-66cf Malicious code in bilderlingspay",
+          "url": "https://github.com/advisories/GHSA-xv64-x48r-66cf",
+          "kind": "公式"
+        },
+        {
+          "title": "Typosquat beacon gems Threat Watch",
+          "url": "https://helix.ml/threat-watch/i/typosquat-beacon-gems-bilderlings-bilderlingspay-imap-authenticate-recurring-tasks-rubygems-malware-beacons-installers-t",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "title": "ASP.NET（.NET Framework）の未認証コードインジェクションRCE",
+      "priority": "今日確認",
+      "change": "継続",
+      "tags": [
+        ".NET"
+      ],
+      "summary": "集約サイトが2026-12-11付JPCERT/CC注意喚起として掲載しCISA悪用確認の印を付けている。本文は未開封。前回から公式確認した新事実はない。",
+      "reason": "集約情報では緊急かつ悪用確認とされるが、注意喚起本文とCISA一覧は未確認。悪用状況の公式裏付けは未確認。",
+      "affected": "影響バージョンと条件は不明。利用環境への該当は未判定。",
+      "check": ".NET FrameworkやASP.NETの利用有無を確認し、公式注意喚起の対象を照合する。",
+      "action": "不明。公式ページで対象と修正の有無を確認する。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC) MEDICT DX",
+          "url": "https://medict-dx.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145693",
+      "title": "Microsoft Exchange ServerのOWAなりすまし",
+      "priority": "動向把握",
+      "change": "継続",
+      "tags": [
+        "Microsoft"
+      ],
+      "summary": "集約サイトがIPAの2026年12月Microsoft製品ページを12月11日更新として掲載。本文未開封でExchange記載の変化は未確認。前回内容の継続。",
+      "reason": "更新の有無は題名レベル。なりすましの条件・悪用状況は本文未確認のため不明。",
+      "affected": "影響バージョンと条件は不明。利用環境への該当は未判定。",
+      "check": "Exchange Serverの利用とOWA公開の有無を確認し、IPAページの記載を照合する。",
+      "action": "不明。公式ページで対象製品と対策を確認する。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC) MEDICT DX",
+          "url": "https://medict-dx.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-13T15:52:43.879Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 40793,
+    "outputTokens": 8857,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 9,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "3db6ed49311d5cf45389e5d4768065ac08567c787434b5a5a71f434eb19da16d"
+}

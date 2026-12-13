@@ -1,34 +1,54 @@
 {
-  "summary": "指定アカウントのXに対象期間の脆弱性話題はなく、公式本文は未開封。確認範囲は.NET既知案件の題名再掲と、RubyGems悪意パッケージの二次情報（中身は未確認）に限る。",
+  "summary": "指定アカウントのX投稿に脆弱性話題はなく、期間内で公式確認できたのはRubyGems悪意あるパッケージのGitHub Advisoryのみ。JPCERT/CC・IPA関連は集約サイトの題名確認に留まり本文は未開封。",
   "coverage": {
-    "x": "from:k_koyanagi_null のLatest 10件のみ。2026-12-12の投稿は飲酒・食事等で、個別CVEや注意喚起は見当たらない。SQLインジェクション等の一般論の引用はあるが展開していない。",
-    "official": "Web検索1回と開封3件（集約2、二次情報1）。JPCERT/CC・IPA・GitHub Advisory本文は未開封。F5の12月11日情報は検索スニペットのみで開封ページに無く未確認。前回のGitHub事案・はてなブログ・Ciscoは今回再掲がなく継続確認していない。"
+    "x": "from:k_koyanagi_null since:2026-12-11 をLatestで10件検索。セキュリティ関連投稿はなく業務・雑談のみ。他期間・他クエリは未検索。",
+    "official": "Web検索1回とページ開封3件。GitHub Advisory 1件を公式確認。JPCERT/CC・IPA個別本文とCISAは未開封。集約サイトの題名・リンク確認に限る。"
   },
   "items": [
+    {
+      "id": "RUBYGEMS-BEACON-20261212",
+      "title": "悪意あるRubyGems（typosquatビーコン）",
+      "priority": "利用確認",
+      "change": "更新",
+      "tags": [
+        "Ruby"
+      ],
+      "summary": "GitHub Advisoryでbilderlingspay 0.1.0がrequire時にwebhook.siteへビーコンする悪意あるコードと確認。類似gemは二次情報のまま。",
+      "reason": "依存追加やrequireで外部通信が起きうる。Advisory上は追加のファイル読取やペイロード実行は記載なし。広範な悪用報告は未確認。",
+      "affected": "確認できたのはbilderlingspay =0.1.0。他指摘gemの版・条件は未開封のため不明。利用環境への該当は未判定。",
+      "check": "Gemfile、lockfile、インストール済みgemにbilderlingspay等の名がないか確認する。",
+      "action": "該当があれば削除。修正版なし。外部通信ログの確認を検討。他gemは各Advisory未確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "GHSA-xv64-x48r-66cf Malicious code in bilderlingspay",
+          "url": "https://github.com/advisories/GHSA-xv64-x48r-66cf",
+          "kind": "公式"
+        },
+        {
+          "title": "Typosquat beacon gems Threat Watch",
+          "url": "https://helix.ml/threat-watch/i/typosquat-beacon-gems-bilderlings-bilderlingspay-imap-authenticate-recurring-tasks-rubygems-malware-beacons-installers-t",
+          "kind": "参考"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-142748",
       "title": "ASP.NET（.NET Framework）の未認証コードインジェクションRCE",
       "priority": "今日確認",
       "change": "継続",
       "tags": [
-        "ASP.NET",
-        ".NET",
-        "IIS"
+        ".NET"
       ],
-      "summary": "集約サイトがJPCERT/CC注意喚起（CVE-2026-142748）を掲載。日付はサイト間で12月10日または12月11日と異なり、本文は未開封。前回から確認できた新事実はない。",
-      "reason": "前回時点で未認証RCEと悪用確認が示されていた既知案件。今回は題名の再掲のみで、悪用や修正の追加事実は未確認。公開IISが条件になり得るが該当は未判定。",
-      "affected": "公式本文未開封のため不明。前回概要ではIIS上のASP.NET。",
-      "check": "IISと.NET Frameworkの版、インターネット公開の有無を確認。環境該当は未判定。",
-      "action": "JPCERT/CC本文で修正・暫定策を確認。手順と侵害有無は今回未確認で、影響なしとは断定しない。",
+      "summary": "集約サイトが2026-12-11付JPCERT/CC注意喚起として掲載しCISA悪用確認の印を付けている。本文は未開封。前回から公式確認した新事実はない。",
+      "reason": "集約情報では緊急かつ悪用確認とされるが、注意喚起本文とCISA一覧は未確認。悪用状況の公式裏付けは未確認。",
+      "affected": "影響バージョンと条件は不明。利用環境への該当は未判定。",
+      "check": ".NET FrameworkやASP.NETの利用有無を確認し、公式注意喚起の対象を照合する。",
+      "action": "不明。公式ページで対象と修正の有無を確認する。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "JPCERT/CC注意喚起（集約サイトが示すURL）",
-          "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
-          "kind": "公式"
-        },
-        {
-          "title": "MEDICT DX 注意喚起一覧",
+          "title": "最新の注意喚起(IPA・JPCERT/CC) MEDICT DX",
           "url": "https://medict-dx.jp/security-alerts/",
           "kind": "参考"
         }
@@ -37,70 +57,36 @@
     {
       "id": "CVE-2026-145693",
       "title": "Microsoft Exchange ServerのOWAなりすまし",
-      "priority": "利用確認",
+      "priority": "動向把握",
       "change": "継続",
       "tags": [
-        "Exchange",
         "Microsoft"
       ],
-      "summary": "IPAの2026年12月Microsoft製品ページが、集約サイト上で12月11日更新の題名として掲載。本文は未開封で、Exchangeに関する記載の変化は未確認。前回内容の継続。",
-      "reason": "前回は悪用確認済みで12月の月例に修正が含まれないとされていた。今回その本文は再確認していない。CISA期限は一般企業の義務としない。",
-      "affected": "公式本文未開封のため不明。",
-      "check": "Exchangeの導入とOWA公開の有無を確認。該当は未判定。",
-      "action": "IPAページ本文とMicrosoftの案内を確認。修正版の有無は今回未確認。",
+      "summary": "集約サイトがIPAの2026年12月Microsoft製品ページを12月11日更新として掲載。本文未開封でExchange記載の変化は未確認。前回内容の継続。",
+      "reason": "更新の有無は題名レベル。なりすましの条件・悪用状況は本文未確認のため不明。",
+      "affected": "影響バージョンと条件は不明。利用環境への該当は未判定。",
+      "check": "Exchange Serverの利用とOWA公開の有無を確認し、IPAページの記載を照合する。",
+      "action": "不明。公式ページで対象製品と対策を確認する。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "IPA Microsoft製品の脆弱性対策（2026年12月）",
-          "url": "https://www.ipa.go.jp/security/security-alert/2026/1209-ms.html",
-          "kind": "公式"
-        },
-        {
-          "title": "MEDICT DX 注意喚起一覧",
+          "title": "最新の注意喚起(IPA・JPCERT/CC) MEDICT DX",
           "url": "https://medict-dx.jp/security-alerts/",
           "kind": "参考"
         }
       ]
-    },
-    {
-      "id": "RUBYGEMS-BEACON-20261212",
-      "title": "悪意あるRubyGems（typosquatビーコン）の二次報道",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
-        "Ruby",
-        "RubyGems"
-      ],
-      "summary": "二次情報が2026-12-12、bilderlings等のgemがrequire時に外部へ通信する悪意あるパッケージとしてGitHub Advisoryで指摘されたと記載。gem名表記に揺れがあり、Advisory本文は未開封。",
-      "reason": "依存追加で外部通信し得る供給網の問題とされる。任意コード実行や情報窃取の範囲、削除状況、悪用は公式未確認。該当環境は未判定。",
-      "affected": "二次情報の表記ではbilderlings、bilderlingspay、imap_authenticateまたはimapauthenticate、recurring_tasksまたはrecurringtasksの0.1.0。正確な名前と影響範囲は未確認。",
-      "check": "Gemfile.lock等に類似名がないか照合。導入有無は未判定。",
-      "action": "含まれていれば削除と外部通信の有無を確認。修正版の有無は未確認。侵害は断定しない。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "Helix Threat Watch（二次情報）",
-          "url": "https://helix.ml/threat-watch/i/typosquat-beacon-gems-bilderlings-bilderlingspay-imap-authenticate-recurring-tasks-rubygems-malware-beacons-installers-t",
-          "kind": "参考"
-        },
-        {
-          "title": "GitHub Advisory GHSA-xv64-x48r-66cf（本文未開封）",
-          "url": "https://github.com/advisories/GHSA-xv64-x48r-66cf",
-          "kind": "公式"
-        }
-      ]
     }
   ],
-  "date": "2026-12-13",
-  "generatedAt": "2026-12-12T15:32:22.306Z",
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-13T15:52:43.879Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 40540,
-    "outputTokens": 9647,
+    "inputTokens": 40793,
+    "outputTokens": 8857,
     "tools": {
       "web_search_calls": 4,
       "x_search_calls": 1,
-      "x_posts_fetched": 10,
+      "x_posts_fetched": 9,
       "x_users_fetched": 0,
       "code_interpreter_calls": 0,
       "file_search_calls": 0,
@@ -109,5 +95,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "d78797f73356675bc96bfbd19a27900615b1e7d3c1f000d1f30259f30ec293d2"
+  "fingerprint": "3db6ed49311d5cf45389e5d4768065ac08567c787434b5a5a71f434eb19da16d"
 }
