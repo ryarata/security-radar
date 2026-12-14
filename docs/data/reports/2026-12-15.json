@@ -1,0 +1,84 @@
+{
+  "summary": "指定アカウントのXにセキュリティ話題はなく、公式で確認できたのは既知の悪意あるRubyGems（bilderlingspay）の継続のみ。Viteの悪用報道はニュース止まりで公式未確認。JPCERT/CC・IPA・CISA本文は未照合。",
+  "coverage": {
+    "x": "from:k_koyanagi_null since:2026-12-12 をLatestで検索。取得分は雑談・引用が中心でセキュリティ関連投稿なし。期間内全件の網羅は保証できない。",
+    "official": "GitHub Advisoryのbilderlingspay（GHSA-xv64-x48r-66cf）を開封し確認。類似gemのGHSA、CISA KEV、JPCERT/CC、IPA、個別開発元告知は未開封。GitHub一覧ページの動的抽出は直接開封で再現できず。"
+  },
+  "items": [
+    {
+      "id": "RUBYGEMS-BEACON-20261212",
+      "title": "悪意あるRubyGems（typosquatビーコン）",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Ruby",
+        "RubyGems"
+      ],
+      "summary": "GitHub Advisoryでbilderlingspay 0.1.0がrequire時にwebhook.siteへビーコンする悪意あるコードと確認。パッチ版なし。類似gemは二次情報のままで公式ページ未開封。",
+      "reason": "依存に入っていればrequireで外部通信し送信元IP等が漏れる。コード上は追加のホスト情報読取や別ペイロード実行は記載なし。大規模悪用の公式確認はない。",
+      "affected": "bilderlingspay 0.1.0をrequireした場合。類似名称（bilderlings、imap_authenticate、recurring_tasks等）の公式範囲は未確認。",
+      "check": "Gemfile.lockとインストール済みgemにbilderlingspayがないか確認。webhook.siteへの外向き通信ログを確認。類似名は参考情報として検索し、公式未確認である点を区別する。",
+      "action": "該当gemを削除し依存履歴を監査。修正版はない。通信痕跡があれば認証情報の扱いは侵害調査の結果で判断。影響なしとは断定しない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Malicious code in bilderlingspay (RubyGems)",
+          "url": "https://github.com/advisories/GHSA-xv64-x48r-66cf",
+          "kind": "公式"
+        },
+        {
+          "title": "Typosquat beacon gems Threat Watch",
+          "url": "https://helix.ml/threat-watch/i/typosquat-beacon-gems-bilderlings-bilderlingspay-imap-authenticate-recurring-tasks-rubygems-malware-beacons-installers-t",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-140097",
+      "title": "Vite開発サーバーの未認証RCE（報道）",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "JS",
+        "Vite"
+      ],
+      "summary": "ニュースが、CISAが12月11日にKEV追加し連邦機関期限を12月14日としたと報じる。ネットワーク到達可能な開発サーバーが対象で、静的ファイルのみの本番は該当しないとされる。公式カタログとGHSA本文は未開封。",
+      "reason": "未認証でファイル露出やコード実行が可能と報じられ、悪用ありとされる。外部公開された開発サーバーなら影響が大きい。CISA期限は連邦機関向けであり一般企業の義務ではない。公式の悪用確認は未了。",
+      "affected": "報道ではネットワーク露出したVite開発サーバー。修正版は6.4.6、7.3.8、8.1.7、8.2.5、8.3.7等とされるが公式未確認。本番のビルド成果物のみでは該当しないとされる。",
+      "check": "開発サーバーが--host、公開プレビュー、リバースプロキシ、トンネルで外部から到達可能かと稼働バージョンを確認。利用有無は未判定。",
+      "action": "露出がある場合は開発元アドバイザリを確認したうえで更新を検討。到達可能だったホストはログと扱えた認証情報を確認。パッチだけでは過去の侵害有無は判断できない。公式未確認のため影響なしと断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "CISA Alerts on Active Exploitation of Vite RCE",
+          "url": "https://gbhackers.com/cisa-alerts-on-active-exploitation-of-vite-rce/",
+          "kind": "参考"
+        },
+        {
+          "title": "12 Dec 2026 infosec brief",
+          "url": "https://infosecpwn.com/news/2026-12-12/",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-14T15:31:51.753Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 83356,
+    "outputTokens": 12922,
+    "tools": {
+      "web_search_calls": 5,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "0c8ba072c27eb18510c18e36b5ccc6a7dcabeb68420d636b753466e79067316d"
+}
