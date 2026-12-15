@@ -1,0 +1,150 @@
+{
+  "summary": "指定アカウントの期間内投稿からNemesIIS関連の引用を確認。JPCERT/CCは2026-12-15更新でCVE-2026-142748の国内被害報告と悪用継続を注意喚起し、関連のCVE-2026-105519も悪用確認済み。ViteはGHSAで修正版を確認。前回のRubyGems件は今回の検索に該当がなく再確認していない。",
+  "coverage": {
+    "x": "from:k_koyanagi_null since:2026-12-13 をLatestで10件検索。取得は2026-12-15の短文返信とRTが中心で、セキュリティ話題はNemesIIS被害を引用するRTのみ。投稿URLは結果に無く、全文転載や個人分析はしていない。",
+    "official": "Web検索後、JPCERT/CC注意喚起、CISA Alert、Vite GHSAの3件を開封。Microsoft更新ガイド本文、CISA KEVカタログ全文、IPA、Trend Micro発表、npmマルウェアGHSA本文、前回RubyGemsのAdvisoryは未開封。WordPress、PyPI、モバイルSDKの期間内公式確認はなし。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-142748",
+      "title": "NemesIIS: .NET Framework上ASP.NETの未認証RCE",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "IIS",
+        ".NET",
+        "Webサーバー"
+      ],
+      "summary": "IIS上のクラシックASP.NETで、認証なしのHTTPリクエストにより任意コード実行の可能性。JPCERT/CCは2026-12-10公開、2026-12-15更新。国内の被害報告、悪用試行の観測、machineKey窃取やWebシェル、ランサムウェア展開の試みを記載。",
+      "reason": "既定構成を含むインターネット到達可能なIISで成立し得て、悪用が継続。パッチ後も鍵窃取済みだと再侵入の余地がある。CISAの連邦機関向け期限は一般企業の義務ではない。Xで引用された特定企業の被害は公式ページ未開封のため未確認。",
+      "affected": ".NET Framework 3.5、4.6.2、4.7、4.7.1、4.7.2、4.8、4.8.1。ASP.NET有効なIISや同処理を使う製品が対象になり得る。.NET 5以降と.NET Coreは対象外。Windowsごとの更新の有無はMicrosoftガイド未開封のため不明。利用環境への該当は未判定。",
+      "check": "クラシックASP.NET/.NET Frameworkの利用と外部公開の有無、2026-12-08更新の適用とOS再起動済みかを確認。侵害調査はJPCERTの観点（不審HTTP、w3wp.exe起点の子プロセス、一時ファイル、machineKey参照）で行う。",
+      "action": ".NET Frameworkのセキュリティ更新を適用し、システムを再起動する。IIS再起動やアプリプールのリサイクルだけでは不十分とJPCERTが2026-12-15に追記。露出の可能性があればmachineKey等を変更し侵害調査する。接続元制限やWAFは暫定であり更新の代替ではない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "JPCERT/CC 注意喚起 JPCERT-AT-2026-0039",
+          "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+          "kind": "公式"
+        },
+        {
+          "title": "CISA Alert: Critical Vulnerabilities Impacting ASP.NET and .NET Framework",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
+          "kind": "公式"
+        },
+        {
+          "title": "MSRC CVE-2026-142748（本文未開封）",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-105519",
+      "title": "IISのパス等価性処理によるアクセス制限回避",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "IIS",
+        "認証",
+        "Webサーバー"
+      ],
+      "summary": "NemesIISとは別のIIS脆弱性。認証なしでアクセス制限を回避し、構成によっては情報取得やコード実行の恐れ。2026-12-10に定例外更新。悪用が確認されている。",
+      "reason": "外部公開され、Forms認証と構成ベースのアクセス制限があるアプリで成立し得る。JPCERTは両脆弱性の悪用の関連を示す証拠は現時点で未確認と記載。CISAの連邦期限は一般企業の義務ではない。",
+      "affected": "複数のWindows 10、Windows 11、Windows Server。成立にはASP.NET Forms認証と構成ファイルによるアクセス制限が必要。対象KBの詳細はMicrosoftガイド未開封のため不明。利用環境への該当は未判定。",
+      "check": "IISアプリがForms認証と構成ベースのアクセス制限を使うか、2026-12-10のWindows定例外更新と再起動が済んでいるかを確認する。",
+      "action": "該当するWindows更新を適用して再起動する。.NET Framework更新だけでは不足。即時適用が難しい場合は公開面の制限やWAFを暫定とし、露出があれば侵害調査する。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "JPCERT/CC 注意喚起 JPCERT-AT-2026-0039",
+          "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+          "kind": "公式"
+        },
+        {
+          "title": "CISA Alert: Critical Vulnerabilities Impacting ASP.NET and .NET Framework",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
+          "kind": "公式"
+        },
+        {
+          "title": "MSRC CVE-2026-105519（本文未開封）",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-140097",
+      "title": "Vite開発サーバーの未認証RCE",
+      "priority": "利用確認",
+      "change": "更新",
+      "tags": [
+        "JS",
+        "Node",
+        "npm",
+        "Vite"
+      ],
+      "summary": "ネットワーク公開したVite開発サーバーへのHTTPリクエストで任意コード実行が可能。GHSAで影響範囲と修正版を確認。静的ファイルのみの本番配信は記載された影響条件に含まれない。",
+      "reason": "前回は報道ベースでGHSA未開封だった。今回、修正版と公開条件を公式確認。CISA KEV掲載と連邦期限2026-12-14はカタログ検索結果の断片に見えるが全文は未開封のため、悪用詳細は未確認。連邦期限は一般企業の義務ではない。",
+      "affected": "vite 4.0.0以上6.4.5以下、7.0.0以上7.3.7以下、8.0.0以上8.1.6以下、8.2.0以上8.2.4以下、8.3.0以上8.3.6以下。vite-plusは1.5.0以下。条件は--hostまたはserver.hostによる開発サーバーのネットワーク公開。利用環境への該当は未判定。",
+      "check": "lockfileのviteとvite-plusの版、開発サーバーがLANやインターネットに公開されていないかを確認する。本番の静的配信だけでは該当すると断定しない。",
+      "action": "viteは8.3.7、8.2.5、8.1.7、7.3.8、6.4.6、vite-plusは1.5.1へ更新。不要なhost公開を止める。公開していた場合の侵害有無は未判定のため調査を検討する。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "GitHub Advisory GHSA-p4f5-76q4-ffq7",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "kind": "公式"
+        },
+        {
+          "title": "CISA KEV Catalog（検索結果の断片、全文未開封）",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vj4r-jvv5-2g25",
+      "title": "npm @vitest-core/vitestの悪意あるコード",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "JS",
+        "Node",
+        "npm"
+      ],
+      "summary": "検索結果では2026-12-14公開のGHSAとして、@vitest-core/vitestにマルウェアがありパッチ版なしと示される。Advisory本文は未開封。",
+      "reason": "導入端末の侵害を示唆するサプライチェーン警告だが、正規vitestとの関係や悪用範囲は未確認。導入がなければ対応対象とは断定できない。",
+      "affected": "検索結果上は@vitest-core/vitest。バージョン範囲と正規パッケージとの関係は不明。利用環境への該当は未判定。",
+      "check": "lockfileとnode_modulesに@vitest-core/vitestが無いか確認する。正規のvitestとはスコープが異なる点に注意し、未確認情報として扱う。",
+      "action": "検索結果では削除と、別端末からの秘密情報のローテーションが示される。導入が疑われる場合はGHSA本文を直接確認してから対応する。本文未開封のため手順の妥当性は未確認。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "GitHub Advisory GHSA-vj4r-jvv5-2g25（検索結果、本文未開封）",
+          "url": "https://github.com/advisories/GHSA-vj4r-jvv5-2g25",
+          "kind": "公式"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-15T20:14:44.375Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 66143,
+    "outputTokens": 10842,
+    "tools": {
+      "web_search_calls": 5,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "a3789749571c522a5ff2620cb5290a0f5ceae1a258ebf1f5aa396c047a93a59b"
+}
