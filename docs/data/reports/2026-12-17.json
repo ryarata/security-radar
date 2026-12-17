@@ -1,0 +1,101 @@
+{
+  "summary": "指定アカウントの期間内投稿に脆弱性話題はなかった。公式で確認できた変化は、IISのCVE-2026-105519のCVE記録更新（未認証でのコード実行、機能する悪用コードの評価）と、悪意あるnpmのAdvisory本文確認。ViteのGHSAは12月16日更新だが抽出内容は前回と同趣旨。NemesIISの期間内公式更新は未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null since:2026-12-15をLatestで検索。取得分は雑談とRTが中心で脆弱性言及なし。全投稿の網羅は未確認。",
+    "official": "CVE.orgとGitHub Advisoryの該当ページを確認。JPCERT/CC・IPA・CISAの期間内注意喚起は検索で見つからず未確認。MSRC個別ページの全文は未取得。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-105519",
+      "title": "IISのパス等価性処理による未認証コード実行",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "OS",
+        "Webサーバー",
+        "IIS"
+      ],
+      "summary": "CVE記録が2026-12-15に更新され、IISのパス等価性の不適切な解決により、認証のない攻撃者がネットワーク経由でコードを実行できると記載されている。",
+      "reason": "未認証のネットワーク経由コード実行で、CVSSベクトルは機能する悪用コード（E:F）を示す。外部公開されたIISが条件になり得る。前回の「恐れ」より公式記述が直接的。",
+      "affected": "CVE記録に複数のWindowsビルド範囲が列挙されている（例: 10.0.20348.0 before 10.0.20348.6019）。製品ごとの完全な対応関係はMSRC未取得のため一部不明。",
+      "check": "Windowsのビルド番号とIISの利用有無を確認し、CVE記録のaffected範囲と照合する。環境への該当は未判定。",
+      "action": "該当するWindowsのセキュリティ更新を適用する。個別KBはMSRC全文未取得のため不明。機能する悪用コードの評価があるため、侵害の痕跡確認を検討する。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "CVE Record: CVE-2026-105519",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-105519",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vj4r-jvv5-2g25",
+      "title": "npm @vitest-core/vitestの悪意あるコード",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "JS",
+        "Node",
+        "npm"
+      ],
+      "summary": "GitHub Advisoryは@vitest-core/vitestの全バージョンをマルウェアとし、パッチ版はない。導入または実行したコンピュータは侵害済みとみなし、別コンピュータから秘密情報をローテーションするよう記載。",
+      "reason": "インストールにより外部から制御された可能性があるサプライチェーン事例。パッチがない。前回は本文未確認だったが、今回公式ページで影響記述を確認した。公開・更新は2026-12-14。",
+      "affected": "@vitest-core/vitestの>=0。修正版なし。正規パッケージとの関係はAdvisory抜粋では不明。",
+      "check": "依存関係とnode_modulesに@vitest-core/vitestが含まれるかを確認する。該当は未判定。",
+      "action": "パッケージを削除する。導入端末の秘密情報と鍵は別環境からローテーションする。削除だけで悪意あるソフトウェアが残らない保証はないため、端末調査を検討する。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Malware in @vitest-core/vitest",
+          "url": "https://github.com/advisories/GHSA-vj4r-jvv5-2g25",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-140097",
+      "title": "Vite開発サーバーの未認証RCE",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "JS",
+        "Node",
+        "npm",
+        "Vite"
+      ],
+      "summary": "ネットワーク公開したVite開発サーバーへのHTTPリクエストで任意コード実行が可能。GHSAは2026-12-16更新だが、抽出された影響条件は開発サーバーを明示的に公開した場合に限られ、前回と同趣旨。",
+      "reason": "未認証で開発サーバープロセスのコード実行に至る。静的ファイルのみの本番配信は記載された影響条件に含まれない。期間内の新たな悪用確認は公式抜粋では未確認。",
+      "affected": "修正版は6.4.6、7.3.8、8.1.7、8.2.5、8.3.7、およびvite-plus 1.5.1。--hostまたはserver.hostで開発サーバーをネットワーク公開した場合が影響条件。",
+      "check": "Viteのバージョンと、開発サーバーをネットワークへ公開する設定の有無を確認する。該当は未判定。",
+      "action": "記載の修正版へ更新する。開発サーバーをネットワークに公開しない。侵害確認の要否は公式抜粋では不明。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Vite: Network-exposed development server permits remote code execution",
+          "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+          "kind": "公式"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T07:10:15.293Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 91988,
+    "outputTokens": 13135,
+    "tools": {
+      "web_search_calls": 6,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "e45003cbeba20b6e60862788651adcdf2fba62ade3e7f0c961f514976143cfbb"
+}
