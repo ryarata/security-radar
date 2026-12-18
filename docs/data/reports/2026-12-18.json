@@ -1,0 +1,146 @@
+{
+  "summary": "指定Xアカウントに脆弱性話題はなく、期間内でページ確認できた公式情報はIPAのNemesIIS再周知が中心。JPCERTのCisco注意喚起とCISA KEV追加は見出しまでで詳細は未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null をLatestで5件確認。2026-12-18の業務雑談のみで、対象期間の脆弱性投稿は見当たらず。それ以前は未取得。",
+    "official": "IPAのNemesIIS再周知ページのみ本文確認。JPCERT注意喚起一覧とCISA KEV告知は検索結果の見出しまで。Cisco・Drupal・PingAMの個別アドバイザリ、修正バージョン、GHSA-xj2f-r7rp-rcghは未確認。前回のvitestとViteは再検索していない。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-142748",
+      "title": "IIS/ASP.NETのNemesIISによるリモートコード実行",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "OS",
+        "Webサーバー",
+        ".NET"
+      ],
+      "summary": "IPAは2026-12-17に、.NET FrameworkのASP.NET/IISに影響するRCE（NemesIIS）への再周知を掲載。国内で悪用の可能性がある事案報告が複数あるとしている。",
+      "reason": "外部公開に限らず侵害後の横展開も想定され、Webshell設置やmachineKey窃取が挙げられている。悪用の可能性はIPAが国内報告として記載。CISA期限は一般企業の義務ではない。",
+      "affected": ".NET Framework上のASP.NETが主対象。IPAは.NET 5以降と.NET Coreは影響を受けないとし、IIS非使用でも影響し得るためMicrosoft情報の確認が必要。個別KBは本調査では未確認。",
+      "check": "Windows Server、IIS、.NET Framework版ASP.NETの有無を、インターネット非公開を含めて台帳とヒアリングで確認。2026年12月の更新適用と、ログ・EDRの不審なファイルや挙動を見る。",
+      "action": "未適用なら12月のセキュリティ更新を適用して再起動。対応が遅れる場合はIISの切断やアクセス制限を検討。侵害疑いではログ保全、machineKeyのローテーション、Webshell確認。正確なKBはMicrosoft情報で確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "IPA: NemesIIS（CVE-2026-142748）再周知",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html",
+          "kind": "公式"
+        },
+        {
+          "title": "JPCERT/CC: CVE-2026-142748注意喚起",
+          "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-105519",
+      "title": "IISのパス等価性処理による未認証コード実行",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "OS",
+        "Webサーバー"
+      ],
+      "summary": "前回と同じ未認証コード実行の件。IPAの2026-12-17再周知は、NemesIIS対応時に本脆弱性も受ける場合は定例外更新が必要だとしている。",
+      "reason": "同一のIIS/ASP.NET対応の中で追加パッチ要否が公式に示された。本期間に新たな悪用確認までは読んでいない。影響なしとは断定できない。",
+      "affected": "影響バージョンと認証条件の詳細は今回未抽出。IISを使う環境では別途Microsoft情報の確認が必要。",
+      "check": "IIS利用サーバについて、通常の12月更新に加え、CVE-2026-105519向け定例外更新の要否をMicrosoftの案内で照合する。",
+      "action": "該当するなら定例外更新を適用。KB番号と回避策は本調査では未確認。侵害確認はNemesIIS対応と合わせてログを見る。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "IPA: NemesIIS再周知内のCVE-2026-105519言及",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-131524",
+      "title": "Cisco Secure Firewall ASA/FTDのヒープバッファオーバーフロー",
+      "priority": "動向把握",
+      "change": "新規",
+      "tags": [
+        "OS"
+      ],
+      "summary": "JPCERT/CCが2026-12-17に、Cisco Secure Firewall ASAおよびSecure FTDのヒープベースのバッファオーバーフローとして注意喚起を公開した、と一覧に出ている。",
+      "reason": "期間内の公式注意喚起。悪用状況、外部公開条件、認証要否は個別文書を開いておらず未確認。",
+      "affected": "不明。個別アドバイザリ未開封。",
+      "check": "ASAまたはSecure FTDの利用有無を資産台帳で確認し、JPCERT/CC本文とCisco案内の対象版を照合する。",
+      "action": "不明。修正版と暫定対策は未確認。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "JPCERT/CC 注意喚起一覧",
+          "url": "https://www.jpcert.or.jp/at/2026.html",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-154269",
+      "title": "Drupal Coreの認可欠如",
+      "priority": "動向把握",
+      "change": "新規",
+      "tags": [
+        "PHP"
+      ],
+      "summary": "CISAが2026-12-17のKEV追加告知で、Drupal CoreのMissing AuthorizationとしてCVE-2026-154269を挙げている、と検索結果にある。",
+      "reason": "KEV追加は悪用の証拠に基づくとされるが、本文未開封。影響版、認証要否、修正版は未確認。KEV期限を一般企業の義務とはしない。",
+      "affected": "不明。",
+      "check": "Drupal Coreの利用とバージョンを確認し、DrupalとCISAの原文で対象と悪用条件を照合する。",
+      "action": "不明。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "CISA: KEV追加告知 2026-12-17",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-133146",
+      "title": "PingAMの入力制限不備",
+      "priority": "動向把握",
+      "change": "新規",
+      "tags": [
+        "認証"
+      ],
+      "summary": "同じCISA KEV追加告知の検索結果に、Ping Identity PingAMのIncomplete List of Disallowed InputsとしてCVE-2026-133146がある。",
+      "reason": "認証製品でKEV追加とされているが、本文・影響版・悪用条件は未確認。一般企業へのCISA期限の義務付けはしない。",
+      "affected": "不明。",
+      "check": "PingAMの利用有無と版を確認し、ベンダーとCISA原文を照合する。",
+      "action": "不明。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "CISA: KEV追加告知 2026-12-17",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T06:28:53.213Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 59582,
+    "outputTokens": 8271,
+    "tools": {
+      "web_search_calls": 5,
+      "x_search_calls": 1,
+      "x_posts_fetched": 5,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "198c8eba4eae81fa7f304ea5148e18be37b566e57eea7c5283c861a5df3a2246"
+}
