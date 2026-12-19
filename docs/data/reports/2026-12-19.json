@@ -1,0 +1,166 @@
+{
+  "summary": "指定アカウントの直近投稿に脆弱性の話題はなかった。公式ではCISAの2026-12-17付KEV追加（Drupal、Barracuda ESG、PingAM）を確認した。IIS関連の前回項目は二次情報の継続言及のみで、IPA・JPCERT・ベンダー告知は未開封。利用環境への該当は未判定。Cisco ASA/FTDは5件上限と未開封のため今回の一覧から外した。",
+  "coverage": {
+    "x": "from:k_koyanagi_null をLatestで10件検索。取得分は2026-12-19の雑談・SES・学習歴などで、脆弱性の言及はなかった。同期間のより古い投稿や全返信は未取得。別アカウントは検索していない。",
+    "official": "CISAの2026-12-17アラート本文を開いて3件のKEV追加を確認。JPCERT/CC、IPA、Drupal/Ping/Barracuda/Microsoftのベンダー告知は未開封。Web検索1回、ページ開封3件。修正版・影響範囲の多くは未確認。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-154269",
+      "title": "Drupal Coreの認可欠如",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "PHP",
+        "Drupal"
+      ],
+      "summary": "CISAが2026-12-17にKEVへ追加。Drupal CoreのMissing Authorization。二次情報ではJSON:APIのアクセス制御不備で、未認証の制限情報閲覧とされる。",
+      "reason": "CISAは悪用の証拠に基づき掲載。未認証で外部公開サイトが対象になり得る。CVSSだけでは優先せず、露出と認証不要を重視。CISA期限は米連邦機関向けで一般企業の義務ではない。",
+      "affected": "利用環境への該当は未判定。二次情報ではJSON:API導入サイトが対象、修正は12.0.1、11.5.1、11.4.15、10.6.24、11.3系以前は修正なしとされる。ベンダー告知は未開封のため修正版は未確認。",
+      "check": "Drupalの有無、コア版、JSON:APIモジュールの有効化と外部公開の有無を確認する。版の照合はベンダー告知で行う。",
+      "action": "ベンダー告知に従い更新する。即時更新できない場合、依存を確認したうえでのJSON:API無効化が二次情報の暫定策。露出していた場合は不正な情報閲覧の確認を検討。修正版の公式確認は未了。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        },
+        {
+          "title": "WaterISAC Weekly Vulnerabilities to Prioritize – December 17, 2026",
+          "url": "https://www.waterisac.org/tlpclear-weekly-vulnerabilities-to-prioritize-december-17-2026",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-151754",
+      "title": "Barracuda Email Security GatewayのOSコマンドインジェクション",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "アプライアンス",
+        "メール"
+      ],
+      "summary": "CISAが2026-12-17にKEVへ追加した新規項目。Barracuda ESGのOSコマンドインジェクション。",
+      "reason": "CISAは悪用の証拠に基づき掲載。二次情報では、Webインターフェースへ到達できる未認証の遠隔攻撃者がOSコマンドを実行し、root相当になり得るとされる。ランサム利用は未確認。連邦期限は一般企業の義務ではない。",
+      "affected": "利用環境への該当は未判定。影響バージョンは不明。条件はWebインターフェースへ到達できるESGの可能性が高いが、ベンダー告知は未開封。",
+      "check": "ESGの導入有無、管理用Web画面のインターネット公開、到達可能なネットワークを確認する。版はベンダー告知で照合する。",
+      "action": "ベンダー指示の修正または緩和を適用する。緩和不能なら公開面から外す。露出していた場合は侵害確認を検討。修正版は不明。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        },
+        {
+          "title": "iPCRiME CISA KEV 2026-12-17 summary",
+          "url": "https://www.ipcrime.com/2026/12/17/cisa-kev-2026-12-17-2-exploited-vulnerabilities/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "title": "IIS/ASP.NETのNemesIISによるリモートコード実行",
+      "priority": "今日確認",
+      "change": "継続",
+      "tags": [
+        "IIS",
+        "ASP.NET"
+      ],
+      "summary": "前回の.NET Framework上ASP.NET/IISのRCE（NemesIIS）。期間内の二次情報でも露出IISへの対応と侵害調査が続いている。",
+      "reason": "未認証に近い遠隔コード実行として前回から継続。二次情報ではワーム的拡散や侵害事例の言及があるが、今回IPA・Microsoftページは未開封。悪用状況の再確認は未確認。",
+      "affected": "利用環境への該当は未判定。二次情報では.NET Framework 3.5および4.xのASP.NETが対象で、12月の.NET Framework更新が必要とされる。正確な版は未確認。",
+      "check": "IISとASP.NET/.NET Frameworkの有無、適用済み更新、外部公開の有無を確認する。公式の対象ビルド一覧は今回未確認。",
+      "action": "ベンダーの定例外または月例更新の適用状況を確認し、未適用なら更新する。二次情報では再起動と、露出していた場合の侵害確認・鍵ローテーションが挙げられている。手順の公式確認は未了。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "NemesIIS worm, Redis signing keys and Linux kernel fixes",
+          "url": "https://blog.invidelabs.com/vulnerability-triage-december-2026/",
+          "kind": "参考"
+        },
+        {
+          "title": "WaterISAC Weekly Vulnerabilities to Prioritize – December 17, 2026",
+          "url": "https://www.waterisac.org/tlpclear-weekly-vulnerabilities-to-prioritize-december-17-2026",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-133146",
+      "title": "PingAMの入力制限不備",
+      "priority": "利用確認",
+      "change": "更新",
+      "tags": [
+        "認証"
+      ],
+      "summary": "CISAが2026-12-17にKEVへ追加。Ping Identity PingAMのIncomplete List of Disallowed Inputs。前回の検索結果上の記載を公式アラートで確認した。",
+      "reason": "CISAは悪用の証拠に基づき掲載。二次情報では、セルフサービス登録をトップレベルレルムで公開した既定のセルフホストで、予約名に一致する登録により一時的な権限昇格の余地があるとされている。連邦期限は一般企業の義務ではない。",
+      "affected": "利用環境への該当は未判定。影響バージョンは不明。条件はセルフホストかつセルフサービス登録の露出とされるが、ベンダー告知は未開封。",
+      "check": "PingAM、PingIDM、ForgeOpsの有無、セルフサービス登録の公開範囲、トップレベルレルムの設定を確認する。",
+      "action": "ベンダー指示の修正または登録機能の制限を適用する。露出していた場合は不正登録と権限変更の確認を検討。修正版は不明。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        },
+        {
+          "title": "iPCRiME CISA KEV 2026-12-17 summary",
+          "url": "https://www.ipcrime.com/2026/12/17/cisa-kev-2026-12-17-2-exploited-vulnerabilities/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-105519",
+      "title": "IISのパス等価性処理による未認証コード実行",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "IIS"
+      ],
+      "summary": "前回のIISパス等価性による未認証コード実行。二次情報ではNemesIIS対応時に別途のWindows定例外更新が必要とされている。",
+      "reason": "未認証のコード実行として継続。期間内に公式の新規告知は確認できていない。悪用状況の再確認は未確認。NemesIISとは別件として扱う。",
+      "affected": "利用環境への該当は未判定。影響バージョンと必要な更新の正確な範囲は不明。ASP.NET利用のIISが条件になり得るが未確認。",
+      "check": "IISの公開有無と、2026年12月の定例外Windows更新の適用有無を更新履歴で確認する。対象ビルドは公式告知で照合する。",
+      "action": "未適用ならベンダーの定例外更新を確認して適用する。露出かつ未更新だった場合は侵害確認を検討。修正版の公式確認は未了。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "NemesIIS worm, Redis signing keys and Linux kernel fixes",
+          "url": "https://blog.invidelabs.com/vulnerability-triage-december-2026/",
+          "kind": "参考"
+        },
+        {
+          "title": "Daily Cyber Threat Report — 17 Dec 2026",
+          "url": "https://cvetodo.com/threat-report/2026-12-17",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T06:06:12.741Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 56367,
+    "outputTokens": 13141,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "e10a31465c7243e5bc8f12bb8eae2e66d97c8b0113851a20694f0a5e34e2c2a4"
+}
