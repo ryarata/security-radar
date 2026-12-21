@@ -1,160 +1,20 @@
 {
-  "summary": "Xは取得できず、公式原典も未開封。二次情報の範囲では、Drupal JSON:APIの悪用継続と修正版、IISのHTTP.sys（IIS2Bleed）の悪用確認、Node.js 26の高スコア修正、PHPの12月17日修正が論点。利用環境への該当は未判定。",
+  "summary": "対象期間（2026-12-19以降）に、指定アカウントから対象技術の新規CVEは見つからず、JPCERT/CC・IPAの注意喚起一覧も最終更新は2026-12-18で、期間内の新規公式注意喚起は確認できなかった。",
   "coverage": {
-    "x": "from:k_koyanagi_null をLatestで1回検索したが、APIが429で失敗し投稿0件。話題発見はできていない。",
-    "official": "Web検索1回と二次ページ3件（ervik.as、RubySec、Tuskira）のみ。Drupal、Node.js、PHP、Microsoft、CISA、JPCERT/CC、IPAの原典は開いていない。12月19日以降の公式更新は未確認。"
+    "x": "from:k_koyanagi_null のLatestを10件取得。期間内は会計MCP、雑談、脆弱性詳細の共有を求める投稿、ジモティーの応答差による検索型不具合に関するRT。CVE番号や対象スタックの修正情報はなし。スレッド全文は未取得。",
+    "official": "JPCERT/CC注意喚起一覧、IPA重要情報一覧、CISAの2026-12-17 KEV追加告知を確認。一覧の最新公開は2026-12-18。期間内の新規注意喚起は未確認。Node.js等の個別本文、GitHub Advisory、Drupal/HTTP.sys/PHP/Barracudaの期間内更新は未確認。"
   },
-  "items": [
-    {
-      "id": "CVE-2026-154269",
-      "title": "Drupal Core JSON:APIの認可欠如",
-      "priority": "今日確認",
-      "change": "更新",
-      "tags": [
-        "PHP",
-        "Drupal"
-      ],
-      "summary": "二次情報ではSA-core-2026-020として、コアJSON:APIのアクセス確認不足により未認証で制限情報を読める。Drupalが悪用中と記載したとされる。",
-      "reason": "未認証かつ外部公開のJSON:APIが条件に近い。前回のCISA KEV追加（2026-12-17）に加え、修正版と開発元の悪用明記が二次情報で出ている。連邦期限は一般企業の義務ではない。",
-      "affected": "修正版は12.0.1、11.5.1、11.4.15、10.6.24とされる。それ未満でJSON:APIが有効かつ到達可能なら条件に近い。利用有無は未判定。",
-      "check": "Drupalコア版、JSON:APIの有効化、外部からの到達を確認する。該当とは断定しない。",
-      "action": "上記版へ更新。不要ならJSON:API無効化が回避として二次情報にある。公開サイトは漏えいを想定した確認を検討。公式手順は未確認。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "ervik.as 2026-12-18",
-          "url": "https://www.ervik.as/news/barracuda-esg-drupal-jsonapi-iis2bleed-node-js-26-abbott-candiru-wechat-supo-signal-2026-12-18",
-          "kind": "参考"
-        },
-        {
-          "title": "Tuskira Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-145705",
-      "title": "HTTP.sysの範囲外読み取り（IIS2Bleed）",
-      "priority": "今日確認",
-      "change": "新規",
-      "tags": [
-        "IIS",
-        "Windows"
-      ],
-      "summary": "HTTP.sysの未認証・遠隔の範囲外読み取り。二次情報ではMicrosoftが2026-12-16に悪用の証拠を記載し、CISA KEVへ追加された。",
-      "reason": "認証不要で公開IISが対象になり得る。メモリから鍵や資格情報の露出が指摘される。NemesIIS（CVE-2026-142748）やパス等価性（CVE-2026-105519）とは別件。",
-      "affected": "WindowsのHTTP.sys。2026-12-08の更新で修正とされる。正確なビルドは未確認。利用有無は未判定。",
-      "check": "公開しているIISとHTTP.sysの累積更新、HTTP/2・HTTP/3の有効状態を確認する。",
-      "action": "12月のWindows更新を適用。暫定としてHTTP/2とHTTP/3の無効化が二次情報にある。露出ホストは鍵と資格情報のローテーション、関連するIIS侵害確認を検討。公式手順は未確認。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "ervik.as 2026-12-18",
-          "url": "https://www.ervik.as/news/barracuda-esg-drupal-jsonapi-iis2bleed-node-js-26-abbott-candiru-wechat-supo-signal-2026-12-18",
-          "kind": "参考"
-        },
-        {
-          "title": "Tuskira Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-143945",
-      "title": "Node.js 26のJSON.parse use-after-free",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
-        "Node",
-        "JavaScript"
-      ],
-      "summary": "Node.js 26系のV8で、深くネストした不正JSONの解析エラー経路にuse-after-free。OpenJSは9.8とし、Node.jsがコード実行を再現したと二次情報は伝える。",
-      "reason": "攻撃者制御のJSONを解析するAPIが対象になり得る。公開の悪用報告は二次情報上なく、CISA KEV未収載とされる。修正告知は12月16日前後で、本日の新規公式発表ではない。",
-      "affected": "26.15.1未満の26.xと一部の27 alpha。22と24は対象外とされる。利用有無は未判定。",
-      "check": "実行中のNodeのメジャー版とパッチ版を確認する。",
-      "action": "26.15.1へ更新。リバースプロキシは修正にならないとされる。侵害確認の公式手順は不明。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "ervik.as 2026-12-18",
-          "url": "https://www.ervik.as/news/barracuda-esg-drupal-jsonapi-iis2bleed-node-js-26-abbott-candiru-wechat-supo-signal-2026-12-18",
-          "kind": "参考"
-        },
-        {
-          "title": "Tuskira Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-151070",
-      "title": "PHP mysqlndのエスケープ回避",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
-        "PHP"
-      ],
-      "summary": "gb18030接続で、エスケープ済み入力を越えてSQLを注入できるとされる。PHPは2026-12-17にセキュリティリリースを出した。",
-      "reason": "mysqliまたはPDO_MySQLを使うWebアプリが条件に合い得る。公開の実証コードがあるという二次情報はあるが、悪用確認は見当たらない。公開日は期間開始前。",
-      "affected": "修正は8.2.37、8.3.38、8.4.29、8.5.14、8.6.1とされる。gb18030使用が条件。利用有無は未判定。",
-      "check": "PHP版とMySQL接続の文字セットを確認する。",
-      "action": "上記リリースへ更新。同日の他修正の個別条件は未確認。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "Tuskira Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        },
-        {
-          "title": "SANS NewsBites XXVIII-93",
-          "url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-151754",
-      "title": "Barracuda ESGのOSコマンドインジェクション",
-      "priority": "利用確認",
-      "change": "更新",
-      "tags": [
-        "メール",
-        "アプライアンス"
-      ],
-      "summary": "未認証のWebコンポーネント経由のコマンドインジェクション。二次情報ではBarracudaが限定的な悪用を確認し、root化とログ削除がある。",
-      "reason": "前回のKEV追加に加え、開発元による悪用確認とファームウェア条件が二次情報で具体化している。対象はESG利用者に限られる。",
-      "affected": "9.4.0.033未満。9.2〜9.4はBNSF-40690、9.1以前は修正なしで移行が必要、と二次情報。利用有無は未判定。",
-      "check": "ESGのファームウェア版と管理画面の外部公開を確認する。",
-      "action": "修正版へ更新。ログ欠落、想定外ファイル、外部通信を確認し、可能なら既知正常イメージから再構築。公式手順は未確認。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "ervik.as 2026-12-18",
-          "url": "https://www.ervik.as/news/barracuda-esg-drupal-jsonapi-iis2bleed-node-js-26-abbott-candiru-wechat-supo-signal-2026-12-18",
-          "kind": "参考"
-        },
-        {
-          "title": "Tuskira Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    }
-  ],
-  "date": "2026-12-20",
-  "generatedAt": "2026-12-20T06:09:41.190Z",
+  "items": [],
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T07:10:08.845Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 41919,
-    "outputTokens": 8239,
+    "inputTokens": 48655,
+    "outputTokens": 3917,
     "tools": {
       "web_search_calls": 4,
-      "x_search_calls": 0,
-      "x_posts_fetched": 0,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
       "x_users_fetched": 0,
       "code_interpreter_calls": 0,
       "file_search_calls": 0,
@@ -163,5 +23,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "396a046efc4dc63477fbfff9d767121462950507016437061bac912d8fcf9706"
+  "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
 }

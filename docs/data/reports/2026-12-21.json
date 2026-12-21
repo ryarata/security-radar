@@ -1,0 +1,27 @@
+{
+  "summary": "対象期間（2026-12-19以降）に、指定アカウントから対象技術の新規CVEは見つからず、JPCERT/CC・IPAの注意喚起一覧も最終更新は2026-12-18で、期間内の新規公式注意喚起は確認できなかった。",
+  "coverage": {
+    "x": "from:k_koyanagi_null のLatestを10件取得。期間内は会計MCP、雑談、脆弱性詳細の共有を求める投稿、ジモティーの応答差による検索型不具合に関するRT。CVE番号や対象スタックの修正情報はなし。スレッド全文は未取得。",
+    "official": "JPCERT/CC注意喚起一覧、IPA重要情報一覧、CISAの2026-12-17 KEV追加告知を確認。一覧の最新公開は2026-12-18。期間内の新規注意喚起は未確認。Node.js等の個別本文、GitHub Advisory、Drupal/HTTP.sys/PHP/Barracudaの期間内更新は未確認。"
+  },
+  "items": [],
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T07:10:08.845Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 48655,
+    "outputTokens": 3917,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}
