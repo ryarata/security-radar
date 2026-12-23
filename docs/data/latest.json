@@ -1,93 +1,23 @@
 {
-  "summary": "指定アカウントの対象期間投稿に脆弱性話題はなかった。二次情報で12月20–21日のApache httpd、Keycloak、NGINX、Ruby gem掲載を見たが、開発元・JPCERT/CC・IPA・CISAの一次情報は未照合。",
+  "summary": "Xの対象アカウント直近投稿にソフトウェア脆弱性の話題はなく、お名前.com関連RTのみ。RubySecで12月21日のrubyzipとCarrierWaveを再確認（継続）。ModSecurityの同日公式更新を確認。Keycloakの悪用疑いは二次情報で更新候補だが公式未確認。Apache/NGINX前回項目の新規公式確認なし。",
   "coverage": {
-    "x": "from:k_koyanagi_null since:2026-12-20 をLatestで10件取得。雑談と報道社の個人情報漏洩RTのみで、対象スタックの脆弱性話題はなし。スレッド全文やそれ以前は未取得。",
-    "official": "Web検索1回の結果からTuskira、CSA 12月20日ブリーフィング、RubySecアーカイブの3件のみ開いた。期間内のJPCERT/CC・IPA・CISA・開発元一次ページは取得できず、個別アドバイザリ本文は未開封。"
+    "x": "from:k_koyanagi_nullをLatestで10件検索。取得分はすべて2026-12-23で、セキュリティ関連はお名前.com不正アクセス報道のRTのみ。期間内のより古い投稿は未取得。",
+    "official": "Web検索1回とページ開封3件（RubySecアーカイブ、二次まとめ、ModSecurity公式ダイジェスト）に限定。JPCERT/CC・IPA・CISA・個別GHSA/開発元ページは未開封。多数の事項は未確認。"
   },
   "items": [
     {
-      "id": "CVE-2026-137827",
-      "title": "Apache HTTP Server mod_http2のコマンド実行疑い（二次情報）",
-      "priority": "今日確認",
-      "change": "新規",
-      "tags": [
-        "Apache",
-        "Webサーバー"
-      ],
-      "summary": "Tuskiraが12月21日に掲載。ホスト名参照を行うサーバーで遠隔コマンド実行が可能とされ、公開エクスプロイトコードがあると記載。悪用報告はなしとされる。",
-      "reason": "Webサーバー向けで認証不要に見える経路と公開コードの記載がある。公式の重大度・悪用有無は未確認。該当有無は未判定。",
-      "affected": "不明。二次情報はApache HTTP Serverのmod_http2、修正版2.4.72と記載。影響範囲の公式確認なし。",
-      "check": "httpdのバージョン、mod_http2の読込、HostnameLookups設定を確認し、Apacheの公式アドバイザリと照合する。利用有無は未判定。",
-      "action": "二次情報では2.4.72へ更新。公式確認前に修正版を断定しない。侵害確認の要否は不明。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "Tuskira Security Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-127227",
-      "title": "Keycloakアイデンティティブローカリングのアカウント乗っ取り疑い（二次情報）",
-      "priority": "今日確認",
-      "change": "新規",
-      "tags": [
-        "認証",
-        "Keycloak"
-      ],
-      "summary": "Tuskiraが12月20日に掲載。連携ログインの利用者が任意のローカルアカウント（管理者を含む）を乗っ取れるとされ、公開エクスプロイトコードがあると記載。悪用報告はなしとされる。",
-      "reason": "認証基盤の権限奪取に関する記載と公開コードの記載がある。公式確認と実環境該当は未了。",
-      "affected": "不明。二次情報はKeycloak、Red Hat build of Keycloak、Red Hat SSO 7.6のidentity brokering、修正26.8.3と記載。",
-      "check": "導入バージョンとidentity brokeringの有効化を確認し、KeycloakまたはRed Hatの公式アドバイザリと照合する。該当は未判定。",
-      "action": "二次情報では26.8.3へ更新。公式の修正範囲は未確認。侵害確認の要否は不明。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "Tuskira Security Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-123007",
-      "title": "NGINX HTTP/2関連（二次情報、悪用報告の記載あり）",
-      "priority": "今日確認",
-      "change": "新規",
-      "tags": [
-        "NGINX",
-        "Webサーバー"
-      ],
-      "summary": "Tuskiraが12月20日に、CVE-2026-123007とCVE-2026-123633（NGINX HTTP/2）の到達性確認を掲載し、悪用が報告されていると記載。脆弱性の詳細本文は未確認。",
-      "reason": "WebサーバーのHTTP/2について悪用報告の記載があるため優先して公式照合が必要。影響の断定はできない。",
-      "affected": "不明。二次情報はNGINX Open SourceおよびNGINX PlusのHTTP/2モジュールと記載。バージョン範囲は不明。",
-      "check": "NGINXのバージョンとHTTP/2の有効化を確認し、NGINX公式の両CVEと照合する。利用有無は未判定。",
-      "action": "修正版は二次情報になく不明。公式アドバイザリの確認が必要。侵害確認の要否は不明。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "Tuskira Security Advisories",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
       "id": "GHSA-fmhr-2h97-2qjq",
-      "title": "rubyzipのサイズ検証回避によるメモリ枯渇疑い",
+      "title": "rubyzipのサイズ検証回避によるメモリ枯渇",
       "priority": "利用確認",
-      "change": "新規",
+      "change": "継続",
       "tags": [
-        "Ruby",
-        "gem"
+        "Ruby"
       ],
       "summary": "RubySecが12月21日に掲載。Zip::File#readとEntry#get_input_streamがvalidate_entry_sizesを無視し、確認済みsizeがメモリを制限しない（zip bomb）とされる。",
-      "reason": "Ruby gemのメモリ枯渇。悪用状況・修正版・公式本文は未確認。該当は未判定。",
-      "affected": "不明。",
-      "check": "Gemfile.lock等でrubyzipの有無とバージョンを確認し、GitHub Security Advisoryと照合する。",
-      "action": "修正版は不明。公式アドバイザリの確認が必要。侵害確認の要否は不明。",
+      "reason": "前回内容と一致。悪用状況・公開エクスプロイトの有無は今回未確認。",
+      "affected": "影響バージョン不明。Zip読み取りを行う場合。該当は未判定。",
+      "check": "依存関係でrubyzipの有無とバージョンを確認。Zip処理の呼び出し箇所を確認。",
+      "action": "修正バージョンは個別アドバイザリ未確認のため不明。公式GHSAの確認を推奨。",
       "verification": "未確認",
       "sources": [
         {
@@ -99,18 +29,17 @@
     },
     {
       "id": "GHSA-7892-phcv-mr5w",
-      "title": "CarrierWaveのキャッシュ名によるキャッシュ移動疑い",
+      "title": "CarrierWaveのキャッシュ名によるキャッシュ移動",
       "priority": "利用確認",
-      "change": "新規",
+      "change": "継続",
       "tags": [
-        "Ruby",
-        "gem"
+        "Ruby"
       ],
-      "summary": "RubySecが12月21日に複数のCarrierWave GHSAとともに掲載。キャッシュ名が「..」のとき、move_to_store有効時にキャッシュが移動するとされる。同日の他のCarrierWave項目の詳細は未確認。",
-      "reason": "Railsで使われ得るアップロードgemのファイル取扱い。悪用状況と公式の影響範囲は未確認。該当は未判定。",
-      "affected": "不明。",
-      "check": "Gemfile.lockでcarrierwaveの有無、バージョン、move_to_store設定を確認し、各GHSAの公式本文と照合する。",
-      "action": "修正版は不明。公式アドバイザリの確認が必要。侵害確認の要否は不明。",
+      "summary": "RubySecが12月21日に掲載。キャッシュ名が「..」のとき、move_to_store有効時にキャッシュが移動するとされる。",
+      "reason": "前回内容と一致。悪用状況は今回未確認。同日の他CarrierWave項目の詳細も未開封。",
+      "affected": "影響バージョン不明。move_to_store利用時。該当は未判定。",
+      "check": "Gemfile等でcarrierwaveのバージョンとmove_to_store設定を確認。",
+      "action": "修正バージョンは不明。公式アドバイザリの確認を推奨。",
       "verification": "未確認",
       "sources": [
         {
@@ -119,16 +48,83 @@
           "kind": "参考"
         }
       ]
+    },
+    {
+      "id": "CVE-2026-127227",
+      "title": "Keycloakアイデンティティブローカリングのアカウント乗っ取り",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "認証"
+      ],
+      "summary": "二次情報で、外部IDブローカリング設定時に有効な連携アカウントと対象ユーザー名があればアカウント乗っ取りが可能とされ、侵害調査の報告があるが未確認。26.8.4の追加修正にも言及。",
+      "reason": "前回は悪用報告なし。今回の二次情報は調査中の疑いを伝えるが、ベンダー・CISAの確認はなく未確認。認証バイパスに近いため優先。",
+      "affected": "外部アイデンティティブローカリングを使う構成。修正版の正確な範囲は未確認。該当は未判定。",
+      "check": "KeycloakのバージョンとIdentity Brokeringの有無を確認。ログの異常ログインを確認。",
+      "action": "アップグレードを検討。侵害の公式確認がないため、状況に応じて認証ログの確認。緩和策は二次情報上なし。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "CVE watch, 21 December 2026 — Tim Howland",
+          "url": "https://timhowland.com/daily/2026-12-21-cve/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2c7f-4p3h-5444",
+      "title": "ModSecurityのfilename*優先によるファイル名検査のずれ",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "Webサーバー",
+        "PHP"
+      ],
+      "summary": "ModSecurityが12月21日に公開。filename*が優先され、PHPが参照するfilename=がFILES系ルールから隠れる場合がある。CVSS 8.6。2.9.17等で修正。",
+      "reason": "未認証のmultipartでアップロード検査を回避し得る。悪用報告の記載はなし。ルール動作が変わる。",
+      "affected": "mod_security2 2.9.15〜2.9.16等。PHPがfilename=を使うmultipartアップロード。該当は未判定。",
+      "check": "ModSecurity/libmodsecurityのバージョンと、PHPファイルアップロードの有無を確認。",
+      "action": "2.9.17 / 3.0.19 / nginx connector 1.0.6へ更新。推奨ルールの動作変更を確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "ModSecurity Security Update Digest 2026 December",
+          "url": "https://modsecurity.org/20261221/security-update-digest-advisory-fixes-in-2.9.17-3.0.19-and-nginx-1.0.6-2026-december/",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-156287",
+      "title": "Twigのサンドボックスバイパスによる任意PHP関数呼び出し",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "PHP"
+      ],
+      "summary": "二次情報によると、sandboxタグまたはサンドボックス付きincludeのレンダーが同一プロセスでインターリーブすると任意のPHP関数を呼べる。twig 3.32.1で修正とされる。",
+      "reason": "条件付きだがコード実行に至る。悪用報告・KEVの記載はなし。公式ページは未開封。",
+      "affected": "非信頼テンプレートと特定の並行ランタイム（AMPHP等）の組み合わせとされる。PHP-FPM等は対象外との記載だが未確認。該当は未判定。",
+      "check": "twig/twigのバージョン、サンドボックス利用、ランタイム種別を確認。",
+      "action": "3.32.1への更新を検討。公式アドバイザリの確認が必要。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "CVE watch, 21 December 2026 — Tim Howland",
+          "url": "https://timhowland.com/daily/2026-12-21-cve/",
+          "kind": "参考"
+        }
+      ]
     }
   ],
-  "date": "2026-12-22",
-  "generatedAt": "2026-12-22T07:29:26.067Z",
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T08:41:01.875Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 49434,
-    "outputTokens": 10561,
+    "inputTokens": 88607,
+    "outputTokens": 8840,
     "tools": {
-      "web_search_calls": 4,
+      "web_search_calls": 5,
       "x_search_calls": 1,
       "x_posts_fetched": 10,
       "x_users_fetched": 0,
@@ -139,5 +135,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "65110e62f7fe31e40be3f5df87039989da079b283086fad2ad7f46e229c5daf3"
+  "fingerprint": "60527b11eea95ed883871417e496da95c59d3249d5c195988993cd50d62af626"
 }
