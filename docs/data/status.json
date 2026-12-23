@@ -1,6 +1,5 @@
 {
-  "attemptedAt": "2026-12-22T07:29:26.067Z",
-  "state": "ok",
-  "message": "5件を整理しました",
-  "lastSuccessAt": "2026-12-22T07:29:26.067Z"
+  "attemptedAt": "2026-12-23T07:09:13.553Z",
+  "state": "error",
+  "message": "fetch failed"
 }
