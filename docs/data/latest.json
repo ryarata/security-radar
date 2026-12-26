@@ -1,30 +1,67 @@
 {
-  "summary": "指定アカウントの直近投稿にセキュリティ話題はなかった。Movable Type既知2件は公式再確認できず継続。期間内に見出しまで確認できたのはNode.jsのCVE-2026-143945とRubyのkamal・bootsnap。修正版や悪用の公式確認は未了。",
+  "summary": "指定Xアカウントの直近投稿に脆弱性話題はなかった。本期はNode.js CVE-2026-143945の影響版・修正版・悪用状況を公式等で確認した。Movable Typeの前回2件は公式ページを再取得できず継続・未確認。Rubyの前回2件は個別ページが出ず再掲しない。",
   "coverage": {
-    "x": "from:k_koyanagi_nullをLatestで10件検索。取得分は2026-12-25の雑談・業務雑談のみで脆弱性の話題はなし。期間全体の全件や他クエリは未実施。",
-    "official": "Web検索1回、ページ3件。JPCERT/CC・IPA・CISA・開発元・GitHub Advisory本文は未取得。RubySec一覧の見出しとCIS案内の検索抜粋、二次情報まで。公式未確認は未確認と記載。"
+    "x": "from:k_koyanagi_null をLatestで10件検索。結果はいずれも2026-12-26の投稿で、脆弱性やCVEの話題はなかった。2026-12-24から25の投稿は結果に含まれず未確認。",
+    "official": "Web検索後、CIS 2026-165、Node.jsブログ原稿、CVE.orgの3件を開いてCVE-2026-143945を確認。JPCERT/CC、IPA、Six Apart、CISA KEV本文、Kamalとbootsnapの個別アドバイザリは本期未取得。新規のnpm/WordPress項目は本文未確認のため採用しない。"
   },
   "items": [
     {
+      "id": "CVE-2026-143945",
+      "title": "Node.jsのJSON.parseに起因するメモリ破壊",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "JS",
+        "Node"
+      ],
+      "summary": "Node.js 26のJSON.parseが不正な深いJSONでメモリを壊し、プロセス停止に加え特定条件下でRCEになり得る。修正は26.15.1。22と24は対象外。",
+      "reason": "認証なしで到達するJSON処理が対象になり得る。Node.jsは26.15.0でRCEを再現。CISの2026-12-24案内は実環境の悪用確認報告なしとし、公開スクリプトの動作は未確認としている。",
+      "affected": "Node.js 26は26.15.0まで、27 alphaは27.0.0-alpha.0.3.0まで。CVE.orgの製品情報は26.0.0以上26.15.1未満。22と24は対象外。外部JSONを受ける場合が条件。利用環境への該当は未判定。",
+      "check": "node --versionとコンテナイメージで26系または該当27 alphaかを確認し、信頼できないJSONを受ける公開エンドポイントの有無を見る。",
+      "action": "26系は26.15.1以降、該当27 alphaは27.0.0-alpha.0.4.0以降へ更新し、プロセスとコンテナを再起動。公式の回避策は更新のみ。実環境の悪用確定は本期の確認範囲ではなし。該当時は異常終了の有無を確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Node.js JSON.parse脆弱性告知の原稿",
+          "url": "https://github.com/nodejs/nodejs.org/blob/main/apps/site/pages/en/blog/vulnerability/december-2026-json-parse-vulnerability.md",
+          "kind": "公式"
+        },
+        {
+          "title": "CVE-2026-143945 CVE Record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+          "kind": "公式"
+        },
+        {
+          "title": "CIS Advisory 2026-165",
+          "url": "https://www.cisecurity.org/advisory/a-vulnerability-in-nodejs-could-allow-for-remote-code-execution_2026-165",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
       "id": "CVE-2026-144980",
       "title": "Movable Typeの情報差異など複数脆弱性",
-      "priority": "今日確認",
+      "priority": "利用確認",
       "change": "継続",
       "tags": [
-        "PHP",
         "CMS",
         "Movable Type"
       ],
-      "summary": "前回のJPCERT/CC注意喚起と開発元の攻撃観測、CISAのKEV追加を引き継ぐ。本期は公式ページを再取得できず、修正版の切り分けなど追加事実は未確認。",
-      "reason": "外部公開のCMSで、認証なしに機微情報取得や任意Perlコード実行の可能性が前回情報にある。悪用観測は前回までの情報であり、本期の再確認は未了。CISA期限は一般企業の義務ではない。",
-      "affected": "影響バージョンは本期未確認。前回情報では複数CVEがあり、該当は環境ごとに未判定。",
-      "check": "Movable Typeの導入有無、公開面、バージョン、mt-data-api.cgiとListing Frameworkの利用を台帳と実機で照合する。",
-      "action": "公式の修正版は本期未確認。該当し得る場合は開発元とJPCERT/CCの案内を直接確認し、公開面の露出とログの侵害確認を検討する。",
+      "summary": "前回のJPCERT/CC注意喚起、開発元の攻撃観測、CISA KEV追加を引き継ぐ。本期は公式ページを再取得できず、修正版の切り分けなど追加事実は未確認。",
+      "reason": "前回情報では認証なしの情報取得と攻撃観測が論点。本期の二次情報は公式確認できないため採用しない。影響なしとは断定しない。",
+      "affected": "不明。利用環境への該当は未判定。",
+      "check": "Movable Typeの導入有無、バージョン、管理画面とData APIの外部公開を実機と設定で確認する。",
+      "action": "開発元とJPCERT/CCの修正案内を直接確認するまで更新判断を確定しない。暫定的に管理画面とData APIの公開範囲を見直す。侵害確認の要否は不明。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "Tuskira advisories（二次情報）",
-          "url": "https://www.tuskira.ai/advisories",
+          "title": "CVE.now CVE-2026-144980",
+          "url": "https://cve.now/CVE-2026-144980",
+          "kind": "参考"
+        },
+        {
+          "title": "CIRCL CVE-2026-144980",
+          "url": "https://cve.circl.lu/cve/CVE-2026-144980",
           "kind": "参考"
         }
       ]
@@ -32,119 +69,40 @@
     {
       "id": "CVE-2026-125615",
       "title": "Movable TypeのOSコマンドインジェクション",
-      "priority": "今日確認",
+      "priority": "利用確認",
       "change": "継続",
       "tags": [
-        "PHP",
         "CMS",
         "Movable Type"
       ],
-      "summary": "前回のCISA KEV追加を引き継ぐ。本期に公式の新規更新は確認できず、インストールウィザード経由のコマンド実行という既知の要点のみ継続。",
-      "reason": "認証なしのOSコマンド実行が疑われ、外部公開時の影響が大きい。本期の悪用継続や修正版の公式再確認は未了。",
-      "affected": "影響バージョンは本期未確認。mt-wizard.cgiが残る導入が条件になり得るが、該当は未判定。",
-      "check": "インストールウィザードの残存、インターネット公開、バージョンを確認する。不要なウィザードは露出箇所として記録する。",
-      "action": "修正版は本期未確認。該当し得る場合は開発元案内を確認し、ウィザードの公開停止とログ確認を優先する。",
+      "summary": "前回のCISA KEV追加とインストールウィザード経由のコマンド実行を引き継ぐ。本期に公式の新規更新は確認できず、修正版の記載は二次情報間で一致しないため不明のまま。",
+      "reason": "認証なしでmt-wizard.cgiへ到達できる場合のコマンド実行が既知の要点。本期は開発元、JPCERT/CC、CISA本文を未取得。二次情報の悪用や修正版は未確認。",
+      "affected": "不明。mt-wizard.cgiが外部から到達可能かが条件になり得るが、本期は未確認。利用環境への該当は未判定。",
+      "check": "Movable TypeとPowerCMSのバージョン、mt-wizard.cgiの残置と外部到達性を確認する。",
+      "action": "公式の修正版を直接確認するまで影響なしとしない。ウィザードを外部公開しない。侵害確認の要否は不明。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "Tuskira advisories（二次情報）",
-          "url": "https://www.tuskira.ai/advisories",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-143945",
-      "title": "Node.jsのJSON.parseに起因するメモリ破壊",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
-        "JS",
-        "Node"
-      ],
-      "summary": "CISの2026-12-24案内の検索抜粋では、Node.js 26系などでJSON.parse由来のメモリ破壊があり、特定条件下でRCEを再現したとされる。本文ページは取得できず、詳細は未確認。",
-      "reason": "認証なしの遠隔コード実行が懸念されるが、検索抜粋では野生での悪用確認はない。Node.js 22/24は対象外との記載もあるが、ベンダーページは未確認。",
-      "affected": "検索抜粋ではNode.js 26の26.15.0以前と27 alphaの一部。修正版の公式確認は未了。該当は未判定。",
-      "check": "実行中のNode.jsメジャーと正確なバージョン、JSONを外部入力からparseする公開エンドポイントを確認する。",
-      "action": "修正版はベンダーページ未確認のため不明。26系を使う場合は公式案内を確認して更新を検討し、不審なクラッシュや子プロセスを確認する。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "CIS advisory（検索抜粋、本文未取得）",
-          "url": "https://www.cisecurity.org/advisory/a-vulnerability-in-nodejs-could-allow-for-remote-code-execution_2026-165",
+          "title": "Tuskira CVE-2026-125615",
+          "url": "https://www.tuskira.ai/advisories/cve-2026-125615",
           "kind": "参考"
         },
         {
-          "title": "Hackread（報道）",
-          "url": "https://hackread.com/node-js-rce-exploit-found-after-flaw-disclosure/",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-4php-9m4f-pxp7",
-      "title": "Kamalが脆弱なkamal-proxyを既定で起動",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
-        "Ruby"
-      ],
-      "summary": "RubySecが2026-12-23に、Kamalが脆弱なkamal-proxyを既定起動する旨を掲載。個別アドバイザリ本文は未取得で、影響版と修正版は不明。",
-      "reason": "デプロイ基盤の既定設定が脆弱コンポーネントを起動し得る。悪用状況は未確認。",
-      "affected": "不明。Kamal利用時が条件になり得るが、該当は未判定。",
-      "check": "Gemfile・ロックファイル・デプロイ設定でkamalとkamal-proxyの有無とバージョンを確認する。",
-      "action": "修正版は不明。利用時はGitHub Advisory本文を確認し、プロキシの公開とバージョンを見直す。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "RubySec Advisory Archive",
-          "url": "https://rubysec.com/advisories/archives/",
-          "kind": "参考"
-        },
-        {
-          "title": "RubySec GHSA-4php-9m4f-pxp7",
-          "url": "https://rubysec.com/advisories/GHSA-4php-9m4f-pxp7/",
-          "kind": "参考"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-g89x-j74c-fw84",
-      "title": "bootsnapの既定権限と検索経路の問題",
-      "priority": "利用確認",
-      "change": "新規",
-      "tags": [
-        "Ruby",
-        "Rails"
-      ],
-      "summary": "RubySecが2026-12-23に、bootsnapの不適切な既定権限、検索経路、資源の露出を掲載。本文未取得のため条件と修正版は不明。",
-      "reason": "Railsで広く使われ得るが、悪用状況と到達条件は未確認。ローカル権限やキャッシュ配置が関わる可能性があり、外部公開だけでは判断できない。",
-      "affected": "不明。bootsnap利用が条件になり得るが、該当は未判定。",
-      "check": "Gemfile.lockのbootsnap、キャッシュディレクトリの所有者・権限、共有ホストでの配置を確認する。",
-      "action": "修正版は不明。利用時はGitHub Advisoryを確認し、キャッシュ権限の見直しを検討する。侵害確認の要否は条件判明後。",
-      "verification": "未確認",
-      "sources": [
-        {
-          "title": "RubySec Advisory Archive",
-          "url": "https://rubysec.com/advisories/archives/",
-          "kind": "参考"
-        },
-        {
-          "title": "RubySec GHSA-g89x-j74c-fw84",
-          "url": "https://rubysec.com/advisories/GHSA-g89x-j74c-fw84/",
+          "title": "SOCRadar CVE-2026-125615",
+          "url": "https://cve.socradar.io/cve/CVE-2026-125615",
           "kind": "参考"
         }
       ]
     }
   ],
-  "date": "2026-12-25",
-  "generatedAt": "2026-12-25T07:36:43.490Z",
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T07:11:44.372Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 58247,
-    "outputTokens": 7081,
+    "inputTokens": 66419,
+    "outputTokens": 9210,
     "tools": {
-      "web_search_calls": 4,
+      "web_search_calls": 5,
       "x_search_calls": 1,
       "x_posts_fetched": 10,
       "x_users_fetched": 0,
@@ -155,5 +113,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "0310a5e4aad9d90cf2275bccd3a3e3e9ef87cc22bd104a1d50946c98f82cc12c"
+  "fingerprint": "b93981f47ea97e9b8bcd6634361721414ff0c7ddd6bc9ec47b8b9309f8ef40d8"
 }
