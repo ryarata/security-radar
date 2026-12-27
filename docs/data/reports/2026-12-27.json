@@ -1,0 +1,105 @@
+{
+  "summary": "指定アカウントの直近投稿に対象の脆弱性話題はなかった。Node.js CVE-2026-143945は公式内容を再確認し継続。Movable Type 2件は対象期間の公式更新を確認できず、追加事実は未確認のまま継続。",
+  "coverage": {
+    "x": "from:k_koyanagi_null のLatest 10件を取得。2026-12-27の投稿はアプリやDBの話題で、対象製品の脆弱性に関する投稿は確認できず。",
+    "official": "初回Web検索と開封3件でNode.js公式を確認。Movable Typeは初回でヒットせず、照合のため追加Web検索を1回行いJPCERT/CC・NVDのスニペットを得たがページは未開封。対象期間内の公式新規更新は確認できず。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-143945",
+      "title": "Node.jsのJSON.parseに起因するメモリ破壊",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Node.js",
+        "JS"
+      ],
+      "summary": "Node.js 26のJSON.parseが不正な深いJSONでメモリを壊し、プロセス停止に加え特定条件下でRCEになり得る。修正は26.15.1。22と24は対象外。本期の公式内容に変更なし。",
+      "reason": "未認証でプロセス停止が可能で、公式が特定条件下のRCEを再現済み。12/26の二次情報では野生での悪用確認はなく、CISA KEV未掲載。",
+      "affected": "Node.js 26.0.0〜26.15.0、および27 alphaの27.0.0-alpha.0.3.0まで。信頼できないJSONをparseする場合。22と24は対象外。",
+      "check": "node --versionとコンテナイメージが26.15.1未満の26系かを確認。公開されたJSON受付の有無を確認。環境への該当は未判定。",
+      "action": "26.15.1以降へ更新しプロセスを再起動。回避策なし。異常終了や予期せぬプロセス起動を確認。影響の有無は断定しない。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Node.js公式 JSON.parse脆弱性告知",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "kind": "公式"
+        },
+        {
+          "title": "SiliconPost Node.js JSON.parse解説",
+          "url": "https://siliconpost.tech/articles/nodejs-json-parse-cve-2026-143945/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "title": "Movable Typeの情報差異など複数脆弱性",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type"
+      ],
+      "summary": "情報差異など。開発元の攻撃観測とCISA KEV追加を引き継ぐ。対象期間の公式更新はスニペット上確認できず、修正版の切り分け等の追加事実は未確認。",
+      "reason": "未認証での情報取得が指摘され攻撃観測あり。KEV期限は米国連邦機関向けであり一般企業の義務ではない。本期の新たな悪用確認は未確認。",
+      "affected": "影響バージョンと条件の詳細は本期に公式ページを開封できず不明を含む。",
+      "check": "利用中のMovable Typeの版とData APIの公開状況を開発元情報と照合。該当は環境ごとに未判定。",
+      "action": "開発元が示す修正版の適用を検討。暫定対策と侵害確認の要否は公式未確認のため不明。影響なしとは断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "JPCERT/CC Movable Type複数脆弱性注意喚起",
+          "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html",
+          "kind": "公式"
+        },
+        {
+          "title": "NVD CVE-2026-144980",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-125615",
+      "title": "Movable TypeのOSコマンドインジェクション",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type"
+      ],
+      "summary": "インストールウィザード経由のコマンド実行。CISA KEV追加と攻撃観測を引き継ぐ。本期に公式の新規更新は確認できず、修正版は二次情報間で一致しないため不明のまま。",
+      "reason": "未認証リモートでのコマンド実行が指摘されKEV掲載。CISAの期限は一般企業の義務ではない。本期の公式による悪用や修正の新事実は未確認。",
+      "affected": "影響バージョンは不明。ウィザードCGIが残る条件などが関係し得るが詳細は未確認。",
+      "check": "Movable Typeの版とmt-wizard.cgiの有無・公開範囲を確認。該当は環境ごとに未判定。",
+      "action": "修正版・暫定対策・侵害確認の要否は公式未確認のため不明。影響なしとは断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "Movable Type関連の二次解説",
+          "url": "https://audiotale.net/articles/movable-type-cve-2026-125615-and-cve-2026-139968-exploited-flaws-fixed-in-9-3-3",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T07:04:32.114Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 67185,
+    "outputTokens": 13350,
+    "tools": {
+      "web_search_calls": 5,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "296c396f1671ef2731a09271248e1eca2150e2c3cc6ff24656dbead8a7ef178f"
+}
