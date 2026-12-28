@@ -1,0 +1,120 @@
+{
+  "summary": "指定Xに脆弱性話題はなく、本期に公式で新規確認できた注意喚起はない。Node.jsは公式再確認で内容継続。Movable Typeは前回2件を継続し、別CVEは二次情報のみで公式未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null since:2026-12-26 をLatestで10件取得。サプリや金銭の短文のみで脆弱性話題はなし。他アカウント・スレッド展開は未実施。",
+    "official": "Web検索1回。Node.js公式アドバイザリのみ本文確認。CISは本文未取得。JPCERT/CC、IPA、CISA、JVN、Six Apart、GitHub Advisoryは本期分を未参照。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-143945",
+      "title": "Node.jsのJSON.parseに起因するメモリ破壊",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Node.js",
+        "JavaScript"
+      ],
+      "summary": "Node.js 26のJSON.parseが不正な深いJSONでメモリを壊し、停止に加え特定条件下でRCEになり得る。修正は26.15.1。22と24は対象外。公式ページに本期の更新記載は見当たらない。",
+      "reason": "外部から届くJSONで認証なしに影響し得る。公式は実証されたRCE条件を限定し、野良悪用は記載していない。期間前の攻撃スクリプト報道の本期確認は未確認。",
+      "affected": "26.0.0〜26.15.0、27 alphaは27.0.0-alpha.0.3.0まで。22/24は公式上対象外。利用環境への該当は未判定。",
+      "check": "node --versionとコンテナイメージの26系、および外部JSON受付の有無を確認する。該当断定はしない。",
+      "action": "26は26.15.1以上、該当27 alphaは27.0.0-alpha.0.4.0以上へ更新し再起動。公式は回避策なし。侵害の断定材料は本期未確認。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "Node.js 26.15.1 JSON.parse vulnerability",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-139968",
+      "title": "Movable Type Listing Frameworkのコードインジェクション",
+      "priority": "今日確認",
+      "change": "新規",
+      "tags": [
+        "Movable Type",
+        "CMS"
+      ],
+      "summary": "二次情報では未認証で任意のPerl実行が可能とされ、修正は12/22、攻撃観測の追記は12/24。記事更新日は12/27だが差分は不明。公式ページは未参照で、古い公表を本期の新規公表とはしない。",
+      "reason": "管理画面やData APIが外部公開だと認証なし到達の可能性が二次情報にある。悪用観測も二次情報のため未確認。CVSSだけでは優先していない。",
+      "affected": "二次情報では9.3.2以前、9.0.12以前、8.8.8以前など。公式の影響範囲は未確認。利用該当は未判定。",
+      "check": "バージョン、mt.cgiとmt-data-api.cgiの公開範囲、クラウド版かを確認する。該当断定はしない。",
+      "action": "二次情報の修正候補は9.3.3、9.0.13、8.8.9等で未確定。公式と突合し、攻撃観測の記載を踏まえログ確認を検討。侵害は断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "HOL Movable Type CVE-2026-139968",
+          "url": "https://hol.org/blog/movable-type-139968-listing-framework-exploited",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "title": "Movable Typeの情報差異など複数脆弱性",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type",
+        "CMS"
+      ],
+      "summary": "情報差異など。開発元の攻撃観測とCISA KEV追加は前回引継ぎ。対象期間の公式更新は確認できず、修正版の切り分け追加も未確認。",
+      "reason": "前回時点の攻撃観測を引継ぐが、本期の公式再確認はない。CISA期限は米連邦機関向けであり一般企業の義務ではない。",
+      "affected": "不明。利用環境への該当は未判定。",
+      "check": "導入バージョンとData APIの公開有無を確認する。該当断定はしない。",
+      "action": "修正版は不明のまま。公式案内の再確認が必要。侵害は断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "HOL Movable Type CVE-2026-139968",
+          "url": "https://hol.org/blog/movable-type-139968-listing-framework-exploited",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-125615",
+      "title": "Movable TypeのOSコマンドインジェクション",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type",
+        "CMS"
+      ],
+      "summary": "インストールウィザード経由のコマンド実行。CISA KEV追加と攻撃観測を引継ぐ。本期の公式更新は確認できず、修正版は依然不明。",
+      "reason": "外部到達し得る導入処理でのコマンド実行として前回情報を継続。本期の悪用・修正版の公式確認は未確認。CISA期限は一般企業の義務ではない。",
+      "affected": "不明。利用環境への該当は未判定。",
+      "check": "バージョンとインストールウィザードの公開・残存を確認する。該当断定はしない。",
+      "action": "修正版は不明。公式で確認し、公開ウィザードがあれば到達制限を検討。侵害は断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "HOL Movable Type CVE-2026-139968",
+          "url": "https://hol.org/blog/movable-type-139968-listing-framework-exploited",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T07:59:01.502Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 57331,
+    "outputTokens": 10183,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "164ccb734dde2591b45b31f2413101f796d6e1b87aa92127879f268cc1cf84b3"
+}
