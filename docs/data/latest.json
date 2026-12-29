@@ -1,8 +1,8 @@
 {
-  "summary": "指定Xに脆弱性話題はなく、本期に公式で新規確認できた注意喚起はない。Node.jsは公式再確認で内容継続。Movable Typeは前回2件を継続し、別CVEは二次情報のみで公式未確認。",
+  "summary": "対象期間の指定X投稿に脆弱性話題はなく、IPA/JPCERT集約の国内注意喚起も12/24が最新だった。前回4件の本期公式更新は確認できず継続。二次情報の12/28 KEV追加は未確認。",
   "coverage": {
-    "x": "from:k_koyanagi_null since:2026-12-26 をLatestで10件取得。サプリや金銭の短文のみで脆弱性話題はなし。他アカウント・スレッド展開は未実施。",
-    "official": "Web検索1回。Node.js公式アドバイザリのみ本文確認。CISは本文未取得。JPCERT/CC、IPA、CISA、JVN、Six Apart、GitHub Advisoryは本期分を未参照。"
+    "x": "from:k_koyanagi_null をLatestで1回、10件取得。取得分はすべて2026-12-29で、脆弱性やCVEの話題はなかった。12/27〜12/28は追加取得していない。",
+    "official": "Web検索1回、ページ参照3件（IPA/JPCERT集約、二次exploit tracker、二次の月次まとめ）。集約の最終確認は2026-12-29 09:00で、国内注意喚起の新しい日付は12/24まで。JPCERT/IPA/CISA/開発元の本文は未参照。"
   },
   "items": [
     {
@@ -14,17 +14,27 @@
         "Node.js",
         "JavaScript"
       ],
-      "summary": "Node.js 26のJSON.parseが不正な深いJSONでメモリを壊し、停止に加え特定条件下でRCEになり得る。修正は26.15.1。22と24は対象外。公式ページに本期の更新記載は見当たらない。",
-      "reason": "外部から届くJSONで認証なしに影響し得る。公式は実証されたRCE条件を限定し、野良悪用は記載していない。期間前の攻撃スクリプト報道の本期確認は未確認。",
-      "affected": "26.0.0〜26.15.0、27 alphaは27.0.0-alpha.0.3.0まで。22/24は公式上対象外。利用環境への該当は未判定。",
-      "check": "node --versionとコンテナイメージの26系、および外部JSON受付の有無を確認する。該当断定はしない。",
-      "action": "26は26.15.1以上、該当27 alphaは27.0.0-alpha.0.4.0以上へ更新し再起動。公式は回避策なし。侵害の断定材料は本期未確認。",
-      "verification": "公式確認済み",
+      "summary": "Node.js 26のJSON.parseが不正な深いJSONでメモリを壊し、停止に加え特定条件下でRCEになり得る、という前回内容を継続。本期の公式更新は見当たらない。",
+      "reason": "高深刻度だが、参照した二次情報では攻撃は未確認で、最終変化は12/18。外部公開のNode 26なら影響し得る。利用環境への該当は未判定。",
+      "affected": "二次情報ではNode.js 26.xの26.15.1未満。22と24は対象外とされる。公式本文は未参照のため範囲は未確認。",
+      "check": "node -vで26系か、26.15.1未満かを確認する。環境台帳はないため該当は未判定。",
+      "action": "二次情報の修正版は26.15.1。公式リリースノートは本期未参照。悪用は未確認のため、侵害調査を必須とはしない。",
+      "verification": "未確認",
       "sources": [
         {
-          "title": "Node.js 26.15.1 JSON.parse vulnerability",
-          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "title": "JPCERT/CC 注意喚起 at260041（集約に掲載、本文未参照）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260041.html",
           "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        },
+        {
+          "title": "Nanosek Exploit tracker",
+          "url": "https://www.nanosek.com/exploit-tracker",
+          "kind": "参考"
         }
       ]
     },
@@ -32,21 +42,31 @@
       "id": "CVE-2026-139968",
       "title": "Movable Type Listing Frameworkのコードインジェクション",
       "priority": "今日確認",
-      "change": "新規",
+      "change": "継続",
       "tags": [
         "Movable Type",
-        "CMS"
+        "PHP"
       ],
-      "summary": "二次情報では未認証で任意のPerl実行が可能とされ、修正は12/22、攻撃観測の追記は12/24。記事更新日は12/27だが差分は不明。公式ページは未参照で、古い公表を本期の新規公表とはしない。",
-      "reason": "管理画面やData APIが外部公開だと認証なし到達の可能性が二次情報にある。悪用観測も二次情報のため未確認。CVSSだけでは優先していない。",
-      "affected": "二次情報では9.3.2以前、9.0.12以前、8.8.8以前など。公式の影響範囲は未確認。利用該当は未判定。",
-      "check": "バージョン、mt.cgiとmt-data-api.cgiの公開範囲、クラウド版かを確認する。該当断定はしない。",
-      "action": "二次情報の修正候補は9.3.3、9.0.13、8.8.9等で未確定。公式と突合し、攻撃観測の記載を踏まえログ確認を検討。侵害は断定しない。",
+      "summary": "未認証での任意コード実行が疑われるListing Frameworkの問題。修正公表は12/22、攻撃観測の追記は12/24という前回内容を継続。二次まとめは12/28のCISA KEV追加を記すが未確認。",
+      "reason": "外部公開のCMSで未認証実行が疑われ、日本のWeb案件に関係し得る。本期の新規悪用やKEV追加は公式未確認。CISA期限を一般企業の義務とはしない。",
+      "affected": "影響バージョンは公式本文未参照のため不明。利用有無は未判定。影響なしとは断定しない。",
+      "check": "Movable Typeの版とListing Frameworkの有無を管理画面または導入ファイルで確認する。",
+      "action": "開発元の修正適用を公式で再確認する。暫定は管理画面の露出制限を検討。侵害確認は過去の攻撃観測の引継ぎとしてログ確認を検討。修正版の本期確認は不明。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "HOL Movable Type CVE-2026-139968",
-          "url": "https://hol.org/blog/movable-type-139968-listing-framework-exploited",
+          "title": "JPCERT/CC 注意喚起 at260042（集約に掲載、本文未参照）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+          "kind": "公式"
+        },
+        {
+          "title": "IPA 注意喚起 20261222-jvn（集約に掲載、本文未参照）",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
+          "kind": "公式"
+        },
+        {
+          "title": "Vulnerability News, December 2026",
+          "url": "https://legalagent.co.jp/en/legal-lab/vulnerabilities/2026-12/",
           "kind": "参考"
         }
       ]
@@ -54,22 +74,32 @@
     {
       "id": "CVE-2026-144980",
       "title": "Movable Typeの情報差異など複数脆弱性",
-      "priority": "利用確認",
+      "priority": "今日確認",
       "change": "継続",
       "tags": [
         "Movable Type",
-        "CMS"
+        "PHP"
       ],
-      "summary": "情報差異など。開発元の攻撃観測とCISA KEV追加は前回引継ぎ。対象期間の公式更新は確認できず、修正版の切り分け追加も未確認。",
-      "reason": "前回時点の攻撃観測を引継ぐが、本期の公式再確認はない。CISA期限は米連邦機関向けであり一般企業の義務ではない。",
-      "affected": "不明。利用環境への該当は未判定。",
-      "check": "導入バージョンとData APIの公開有無を確認する。該当断定はしない。",
-      "action": "修正版は不明のまま。公式案内の再確認が必要。侵害は断定しない。",
+      "summary": "情報差異などを含む複数脆弱性。開発元の攻撃観測とCISA KEV追加は前回引継ぎ。対象期間の公式更新と修正版の切り分け追加は確認できず。",
+      "reason": "外部公開のCMSで攻撃観測が引継がれている。本期に新たな公式更新は確認できない。悪用の当期追加は未確認。",
+      "affected": "影響バージョンと認証要否の切り分けは公式未参照のため不明。利用有無は未判定。",
+      "check": "導入中のMovable TypeとPremiumの版を確認し、12/22以降の修正が入っているか公式情報と照合する。",
+      "action": "未修正なら開発元の修正を適用する。修正版の本期確認は不明。過去の攻撃観測を踏まえ、不審な管理操作やファイル変更の確認を検討する。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "HOL Movable Type CVE-2026-139968",
-          "url": "https://hol.org/blog/movable-type-139968-listing-framework-exploited",
+          "title": "JPCERT/CC 注意喚起 at260042（集約に掲載、本文未参照）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+          "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        },
+        {
+          "title": "Vulnerability News, December 2026",
+          "url": "https://legalagent.co.jp/en/legal-lab/vulnerabilities/2026-12/",
           "kind": "参考"
         }
       ]
@@ -77,33 +107,43 @@
     {
       "id": "CVE-2026-125615",
       "title": "Movable TypeのOSコマンドインジェクション",
-      "priority": "利用確認",
+      "priority": "今日確認",
       "change": "継続",
       "tags": [
         "Movable Type",
-        "CMS"
+        "PHP"
       ],
-      "summary": "インストールウィザード経由のコマンド実行。CISA KEV追加と攻撃観測を引継ぐ。本期の公式更新は確認できず、修正版は依然不明。",
-      "reason": "外部到達し得る導入処理でのコマンド実行として前回情報を継続。本期の悪用・修正版の公式確認は未確認。CISA期限は一般企業の義務ではない。",
-      "affected": "不明。利用環境への該当は未判定。",
-      "check": "バージョンとインストールウィザードの公開・残存を確認する。該当断定はしない。",
-      "action": "修正版は不明。公式で確認し、公開ウィザードがあれば到達制限を検討。侵害は断定しない。",
+      "summary": "インストールウィザード経由のコマンド実行。CISA KEV追加と攻撃観測は引継ぎ。本期の公式更新は確認できず、修正版も公式未確認のまま。",
+      "reason": "導入作業中に外部から到達し得るコマンド実行で、攻撃観測が引継がれている。12/10の注意喚起以降の本期更新は集約上見当たらない。",
+      "affected": "影響バージョンとウィザードが有効な条件は公式未参照のため不明。二次情報の修正版記載は採用しない。利用有無は未判定。",
+      "check": "インストールウィザードが残っていないか、製品版が修正済みかを公式情報と照合する。",
+      "action": "修正版は依然不明。ウィザードを残さない、管理経路を制限する。過去の攻撃観測を踏まえ、不審なコマンド実行や新規ファイルの有無を確認する。",
       "verification": "未確認",
       "sources": [
         {
-          "title": "HOL Movable Type CVE-2026-139968",
-          "url": "https://hol.org/blog/movable-type-139968-listing-framework-exploited",
+          "title": "JPCERT/CC 注意喚起 at260036（集約に掲載、本文未参照）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+          "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        },
+        {
+          "title": "Vulnerability News, December 2026",
+          "url": "https://legalagent.co.jp/en/legal-lab/vulnerabilities/2026-12/",
           "kind": "参考"
         }
       ]
     }
   ],
-  "date": "2026-12-28",
-  "generatedAt": "2026-12-28T07:59:01.502Z",
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T08:12:03.662Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 57331,
-    "outputTokens": 10183,
+    "inputTokens": 48672,
+    "outputTokens": 8427,
     "tools": {
       "web_search_calls": 4,
       "x_search_calls": 1,
@@ -116,5 +156,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "164ccb734dde2591b45b31f2413101f796d6e1b87aa92127879f268cc1cf84b3"
+  "fingerprint": "9d238186ba0f994af49e207f904cd571b0ab56c3196e1eec38fe6ae687c3c1c8"
 }
