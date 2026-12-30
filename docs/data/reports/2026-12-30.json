@@ -1,0 +1,120 @@
+{
+  "summary": "Xに脆弱性話題はなく、Movable TypeのCVE-2026-139968が2026-12-28にCISA KEVへ追加されたことを公式確認。他の引継ぎ項目に本期の公式更新は見当たらず未確認。CVE-2026-143945は検索結果に記述なし。",
+  "coverage": {
+    "x": "from:k_koyanagi_nullのLatestを1回検索。12/30前後の投稿は日常・RTが中心で、対象期間にセキュリティ話題は発見できず。",
+    "official": "Web検索1回とNVD・CISA関連ページの確認でCVE-2026-139968のKEV追加を確認。他CVEの本期公式更新や新規の対象技術向け重大注意は限定探索のため未確認。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-139968",
+      "title": "Movable Type Listing Frameworkのコードインジェクション",
+      "priority": "今日確認",
+      "change": "更新",
+      "tags": [
+        "CMS",
+        "Perl"
+      ],
+      "summary": "未認証で任意のPerlコードを実行し得るListing Frameworkの問題。修正は12/22、攻撃観測は12/24という前回を継続し、CISA KEV追加（12/28）を公式で確認。",
+      "reason": "外部から認証なしでコード実行が可能で、開発元の攻撃観測に加えCISAが悪用を確認してKEVへ追加。米連邦向け期限は一般企業の義務ではない。",
+      "affected": "Movable Type等の9.3.3未満、9.0.13未満、8.8.9未満など（NVD上のunaffected表記）。管理画面やData APIが到達可能な場合。環境該当は未判定。",
+      "check": "導入バージョンとmt.cgi・mt-data-api.cgiの外部公開有無を確認し、不審リクエストの有無をログで見る。",
+      "action": "9.3.3、9.0.13、8.8.9等の修正版へ更新。更新前後の侵害有無確認を検討。到達制限は暫定。EOLは移行。",
+      "verification": "公式確認済み",
+      "sources": [
+        {
+          "title": "NVD CVE-2026-139968",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+          "kind": "公式"
+        },
+        {
+          "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        },
+        {
+          "title": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "kind": "公式"
+        },
+        {
+          "title": "JVN#87281170",
+          "url": "https://jvn.jp/en/jp/JVN87281170/",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "title": "Movable Typeの情報差異など複数脆弱性",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "CMS"
+      ],
+      "summary": "情報差異などを含む複数脆弱性。開発元の攻撃観測とCISA KEV追加は前回引継ぎ。対象期間の公式更新は確認できず。",
+      "reason": "未認証で隠れた情報を取得し得るとの前回内容。本期に新たな悪用や修正の公式確認はなし。",
+      "affected": "前回引継ぎの対象版。本期の公式再確認は未実施のため詳細は未確認。環境該当は未判定。",
+      "check": "バージョンとData APIの外部公開有無を確認。不審な一覧取得をログで確認。",
+      "action": "前回の修正版適用状況を確認。未適用なら更新と侵害確認を検討。詳細は公式未確認。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "Three Movable Type Vulnerabilities Exploited in Attacks",
+          "url": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+          "kind": "参考"
+        },
+        {
+          "title": "JVN#87281170",
+          "url": "https://jvn.jp/en/jp/JVN87281170/",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-125615",
+      "title": "Movable TypeのOSコマンドインジェクション",
+      "priority": "今日確認",
+      "change": "継続",
+      "tags": [
+        "CMS"
+      ],
+      "summary": "インストールウィザード経由の未認証コマンド実行。CISA KEV追加と攻撃観測は引継ぎ。本期の公式更新は確認できず。",
+      "reason": "認証なしでOSコマンド実行が可能との前回内容で、悪用が観測されている。本期の新たな公式事実は未確認。",
+      "affected": "ウィザードが残る構成が条件との前回内容。修正版の切り分けは本期未確認。環境該当は未判定。",
+      "check": "mt-wizard.cgiの残存と外部到達、バージョンを確認。関連ログを確認。",
+      "action": "修正済み版かどうかは公式を再確認。未対応なら更新と侵害確認を検討。ウィザード無効化は暫定。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "CVE-2026-125615 Movable Type mt-wizard.cgi command injection",
+          "url": "https://www.tuskira.ai/advisories/cve-2026-125615",
+          "kind": "参考"
+        },
+        {
+          "title": "JVN#87281170",
+          "url": "https://jvn.jp/en/jp/JVN87281170/",
+          "kind": "公式"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T07:50:08.367Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 38306,
+    "outputTokens": 8127,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 5,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "1e2fbf58a1a84d3b0b22bb83d844be71cc46849fafebd177cb8957803ccd01ac"
+}
