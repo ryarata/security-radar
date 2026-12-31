@@ -1,0 +1,169 @@
+{
+  "summary": "指定アカウントの取得分にセキュリティ話題はなく、IPA/JPCERT/CCの対象期間の新規注意喚起も一覧上は確認できなかった。Movable Type既知3件は継続。GitHub Advisoryの検索断片にRuby debugとnode-forgeの掲載が見えるが、個別アドバイザリは未読のため詳細は未確認。",
+  "coverage": {
+    "x": "from:k_koyanagi_null をLatestで10件検索。得られたのは2026-12-31の非セキュリティ投稿のみ。12/29〜12/30分は結果に含まれず、期間全体は未網羅。",
+    "official": "Web検索1回、ページ参照3件まで。注意喚起一覧で12/24以前のMovable Type関連を確認し、12/29以降の国内新規注意喚起は見当たらなかった。公式本文とCISA KEV原典は本期未読。GitHub Advisoryは一覧断片のみで個別ページは未取得。カナダ政府アラートの製品別ページも未読。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-139968",
+      "title": "Movable Type Listing Frameworkのコードインジェクション",
+      "priority": "今日確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type"
+      ],
+      "summary": "未認証で任意のPerlコードを実行し得るListing Frameworkの問題という前回内容を継続。対象期間の公式更新は確認できず。",
+      "reason": "外部公開かつ未認証のコード実行が論点。攻撃観測とCISA KEV追加は前回引継ぎで、本期の原典再確認は未実施。",
+      "affected": "影響バージョンは本期未再確認。該当有無は未判定。",
+      "check": "Movable Typeの導入有無、Listing Frameworkの公開有無、適用済み版を台帳と実機で照合。環境該当は未判定。",
+      "action": "既知の修正適用と公開面の縮小を確認。本期の新たな修正版情報は不明。侵害確認の要否は前回の攻撃観測を踏まえ検討。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "JPCERT/CC Movable Type複数脆弱性の注意喚起",
+          "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+          "kind": "公式"
+        },
+        {
+          "title": "IPA 「Movable Type」における複数の脆弱性",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
+          "kind": "公式"
+        },
+        {
+          "title": "注意喚起一覧（2026-12-31確認）",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "title": "Movable Typeの情報差異など複数脆弱性",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type"
+      ],
+      "summary": "情報差異などを含む複数脆弱性という前回内容を継続。対象期間の公式更新は確認できず。",
+      "reason": "開発元の攻撃観測とCISA KEV追加は前回引継ぎ。本期に新たな悪用事実は確認できず。",
+      "affected": "影響バージョンと認証要否は本期未再確認。該当有無は未判定。",
+      "check": "導入バージョンと公開機能を確認。同一注意喚起の他CVEとの切り分けは公式本文未読のため未確認。",
+      "action": "修正適用状況を確認。本期の追加修正情報は不明。影響なしとは断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "JPCERT/CC Movable Type複数脆弱性の注意喚起",
+          "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+          "kind": "公式"
+        },
+        {
+          "title": "IPA 「Movable Type」における複数の脆弱性",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
+          "kind": "公式"
+        },
+        {
+          "title": "注意喚起一覧（2026-12-31確認）",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-125615",
+      "title": "Movable TypeのOSコマンドインジェクション",
+      "priority": "今日確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type"
+      ],
+      "summary": "インストールウィザード経由の未認証コマンド実行という前回内容を継続。対象期間の公式更新は確認できず。",
+      "reason": "未認証のコマンド実行が論点。CISA KEV追加と攻撃観測は引継ぎで、本期の原典再確認は未実施。",
+      "affected": "影響バージョンは本期未再確認。ウィザードが外部から到達できるかが条件。該当有無は未判定。",
+      "check": "インストールウィザードの残存と外部到達性、適用済み版を確認。",
+      "action": "既知の修正とウィザード閉鎖を確認。本期の新たな修正版情報は不明。侵害確認の要否は前回情報を踏まえ検討。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "JPCERT/CC Movable Type OSコマンドインジェクション",
+          "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+          "kind": "公式"
+        },
+        {
+          "title": "IPA JVN#73624238",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/20261201-jvn.html",
+          "kind": "公式"
+        },
+        {
+          "title": "注意喚起一覧（2026-12-31確認）",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-162280",
+      "title": "Ruby debugのリモートデバッガ認証回避",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "Ruby"
+      ],
+      "summary": "GitHub Advisory一覧の断片では、debug gemのリモートrdbgクッキーが未認証の'-'で回避され得るCritical掲載（2026-12-30）。関連のCVE-2026-162279も同日掲載と見える。個別ページは未読。",
+      "reason": "遠隔デバッガが露出している場合の認証回避が論点。悪用状況は未確認。通常の本番公開だけでは該当しない。",
+      "affected": "影響バージョンと修正版は不明。リモートデバッグ待受が条件とみられるが未確認。",
+      "check": "Gemfile等でdebugの有無、rdbgの待受アドレスと公開有無を確認。該当有無は未判定。",
+      "action": "修正版は不明。リモートデバッガを外部公開しない。侵害確認の要否は露出有無確認後。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "GitHub Advisory Database Critical一覧",
+          "url": "https://github.com/advisories?query=severity%3Acritical+sort%3Apublished-desc",
+          "kind": "公式"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-161290",
+      "title": "node-forgeの証明書制約検証の回避",
+      "priority": "利用確認",
+      "change": "新規",
+      "tags": [
+        "JavaScript",
+        "npm"
+      ],
+      "summary": "GitHub Advisory一覧の断片では、node-forgeのverifyCertificateChainで名前制約やbasicConstraintsを回避し得るHigh掲載（2026-12-29、CVE-2026-161290とCVE-2026-161288）。個別ページは未読。",
+      "reason": "証明書検証にnode-forgeを使う場合、誤ったチェーン受理が論点。悪用状況と認証要否は未確認。",
+      "affected": "影響バージョンと修正版は不明。node-forgeで証明書チェーンを検証している場合が条件とみられるが未確認。",
+      "check": "package-lock等でnode-forgeの有無と、証明書検証への利用有無を確認。該当有無は未判定。",
+      "action": "修正版は不明。検証処理の依存と更新可否を確認。影響なしとは断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "GitHub Advisory Database 検索結果",
+          "url": "https://github.com/advisories?query=crawl+OR+scraper+OR+spider+severity%3Ahigh+OR+critical",
+          "kind": "公式"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T07:54:22.946Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 43444,
+    "outputTokens": 10271,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "4b238f2f122177b0242d99f91e793c9b7be1d30c3f16866ac20be04f431048c2"
+}
