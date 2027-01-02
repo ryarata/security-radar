@@ -1,0 +1,112 @@
+{
+  "summary": "指定アカウントの直近投稿に対象スタックの脆弱性話題はなく、公式本文は未開封。集約ページ上、対象期間のIPA/JPCERT新規注意喚起は見当たらず、Movable Type既知3件は継続。利用有無は未判定。",
+  "coverage": {
+    "x": "from:k_koyanagi_null のLatestを10件確認。2027-01-02前後は雑談・RTが中心で、対象製品の脆弱性告知はなし。返信スレッドやより古い投稿は未取得。",
+    "official": "Web検索1回、ページ開封3件。JPCERT/CC・IPA・CISA・開発元の本文は未開封。メディクト集約（最終確認2027-01-02 11:00）ではIPA/JPCERTの直近は2026-12-24のMovable Typeまで。同ページのCCCS 12/31・1/1更新は題名のみで本文・CVE詳細は未確認。"
+  },
+  "items": [
+    {
+      "id": "CVE-2026-139968",
+      "title": "Movable Typeの複数脆弱性に含まれるコード実行",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type",
+        "CMS"
+      ],
+      "summary": "集約ページは2026-12-24付のJPCERT注意喚起を継続掲載。対象期間の公式更新は未確認。コード実行条件やListing Frameworkの細部は公式本文未開封のため未確認。",
+      "reason": "前回から継続。二次情報には未認証のPerlコード実行、開発元の攻撃観測、CISA KEV追加があるが、今回は公式本文を開いておらず悪用状況は未確認。CISA期限は一般企業の義務ではない。",
+      "affected": "影響バージョンと攻撃条件は不明。利用有無は未判定。影響なしとは断定しない。",
+      "check": "ソフトウェア版かクラウド版か、管理画面または設置物の版数、mt.cgiとData APIの公開有無を確認する。該当断定はしない。",
+      "action": "公式の修正版と暫定対策は今回未確認。開発元・JPCERTの案内を直接確認し、未更新なら公開CGIのアクセスログ確認を検討。侵害有無は断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "JPCERT/CC 注意喚起（集約ページに掲載されたリンク、本文未開封）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+          "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)｜株式会社メディクト",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "title": "Movable Typeの情報差異を含む複数脆弱性",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type",
+        "CMS"
+      ],
+      "summary": "同一の2026-12-24付JPCERT注意喚起題名に含まれるものとして集約ページで継続確認。情報取得の条件と攻撃観測の公式記載は今回未開封のため未確認。",
+      "reason": "前回から継続。対象期間に公式の新規更新は確認できず、悪用の継続や収束も未確認。外部公開や認証要否は公式本文未確認。",
+      "affected": "影響バージョンは不明。利用有無は未判定。影響なしとは断定しない。",
+      "check": "Movable Typeの版数とData APIの有効・公開状態を確認する。クラウド版の適用状況は提供者情報で確認し、該当は断定しない。",
+      "action": "修正版と暫定対策は不明。開発元案内の確認と、不審なData APIアクセスの有無の確認を検討。侵害有無は断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "IPA 注意喚起（集約ページに掲載されたリンク、本文未開封）",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
+          "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)｜株式会社メディクト",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-125615",
+      "title": "Movable TypeのOSコマンドインジェクション",
+      "priority": "利用確認",
+      "change": "継続",
+      "tags": [
+        "Movable Type",
+        "CMS"
+      ],
+      "summary": "集約ページは2026-12-10付JPCERT注意喚起を継続掲載。対象期間の更新日変更は確認できず、インストール関連CGIの条件は公式本文未開封のため未確認。",
+      "reason": "前回から継続。最終更新を2026-12-10とする前回情報に対し、今回の開封範囲では更新事実を確認できない。悪用状況は未確認。",
+      "affected": "影響バージョンと未認証で到達するかは不明。利用有無は未判定。影響なしとは断定しない。",
+      "check": "版数が12月1日以降の修正版か、インストール関連CGIが残存・公開されていないかを確認する。該当は断定しない。",
+      "action": "修正版と暫定対策は今回未確認。古いインストールCGIの公開有無とアクセスログを確認し、公式案内を直接参照する。侵害有無は断定しない。",
+      "verification": "未確認",
+      "sources": [
+        {
+          "title": "JPCERT/CC 注意喚起（集約ページに掲載されたリンク、本文未開封）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+          "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)｜株式会社メディクト",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
+        }
+      ]
+    }
+  ],
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T07:40:27.774Z",
+  "model": "grok-4.7",
+  "usage": {
+    "inputTokens": 47023,
+    "outputTokens": 7426,
+    "tools": {
+      "web_search_calls": 4,
+      "x_search_calls": 1,
+      "x_posts_fetched": 10,
+      "x_users_fetched": 0,
+      "code_interpreter_calls": 0,
+      "file_search_calls": 0,
+      "mcp_calls": 0,
+      "document_search_calls": 0,
+      "image_generation_calls": 0
+    }
+  },
+  "fingerprint": "1ca901c37b60f73f47b63ab057c314a07e97a84626878b48314f6f0bb63018fe"
+}

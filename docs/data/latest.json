@@ -1,8 +1,8 @@
 {
-  "summary": "指定アカウントの対象期間投稿に脆弱性話題はなかった。Movable Typeの既知3件はJPCERT英語版を再確認したが、対象期間の公式更新はなく継続。Ruby debugとnode-forgeは今回の検索で個別公式ページを得られず、未確認のまま再掲しない。",
+  "summary": "指定アカウントの直近投稿に対象スタックの脆弱性話題はなく、公式本文は未開封。集約ページ上、対象期間のIPA/JPCERT新規注意喚起は見当たらず、Movable Type既知3件は継続。利用有無は未判定。",
   "coverage": {
-    "x": "from:k_koyanagi_null since:2026-12-30 をLatestで1回検索。取得分は年賀と雑談のみ。全件網羅は保証できない。",
-    "official": "Web検索1回とJPCERT英語注意喚起2件を開封。NVD詳細は取得できず。CISA公式、GitHub Advisory個別、開発元本文は未開封。対象期間の新規公式注意喚起は確認できず。"
+    "x": "from:k_koyanagi_null のLatestを10件確認。2027-01-02前後は雑談・RTが中心で、対象製品の脆弱性告知はなし。返信スレッドやより古い投稿は未取得。",
+    "official": "Web検索1回、ページ開封3件。JPCERT/CC・IPA・CISA・開発元の本文は未開封。メディクト集約（最終確認2027-01-02 11:00）ではIPA/JPCERTの直近は2026-12-24のMovable Typeまで。同ページのCCCS 12/31・1/1更新は題名のみで本文・CVE詳細は未確認。"
   },
   "items": [
     {
@@ -11,80 +11,95 @@
       "priority": "利用確認",
       "change": "継続",
       "tags": [
-        "CMS",
-        "Perl"
+        "Movable Type",
+        "CMS"
       ],
-      "summary": "JPCERT英語注意喚起は、悪用時に任意のPerlコード実行または情報取得があり得る複数脆弱性として継続掲載。Listing Framework等の細部は今回の開封範囲では未確認。",
-      "reason": "未認証の遠隔影響があり得るが、開封した英語注意喚起が攻撃観測を明示しているのはCVE-2026-144980のみ。対象期間の公式更新、CISA掲載、悪用拡大は未確認。",
-      "affected": "注意喚起上、Movable Type 9.3.2以前、9.0.12以前、8.8.8以前（各Advanced含む）、Premiumの対応する記載版、および5.1以降のサポート終了版。Cloudは2026-12-22に修正済みと記載。環境該当は未判定。",
-      "check": "稼働版、mt.cgiとmt-data-api.cgiの到達性、Data API有効状態を確認。該当有無は台帳がないため未判定。",
-      "action": "開発元が示す修正版へ更新。暫定策はData API無効化とmt.cgi、mt-data-api.cgiのアクセス制限。管理画面からの無効化だけでは認証済み管理者が到達し得ると注意喚起にある。侵害調査手順は開発元資料を参照。Premiumの正確な修正版は今回未読。",
-      "verification": "公式確認済み",
+      "summary": "集約ページは2026-12-24付のJPCERT注意喚起を継続掲載。対象期間の公式更新は未確認。コード実行条件やListing Frameworkの細部は公式本文未開封のため未確認。",
+      "reason": "前回から継続。二次情報には未認証のPerlコード実行、開発元の攻撃観測、CISA KEV追加があるが、今回は公式本文を開いておらず悪用状況は未確認。CISA期限は一般企業の義務ではない。",
+      "affected": "影響バージョンと攻撃条件は不明。利用有無は未判定。影響なしとは断定しない。",
+      "check": "ソフトウェア版かクラウド版か、管理画面または設置物の版数、mt.cgiとData APIの公開有無を確認する。該当断定はしない。",
+      "action": "公式の修正版と暫定対策は今回未確認。開発元・JPCERTの案内を直接確認し、未更新なら公開CGIのアクセスログ確認を検討。侵害有無は断定しない。",
+      "verification": "未確認",
       "sources": [
         {
-          "title": "JPCERT/CC Alert JPCERT-AT-2026-0042",
-          "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html",
+          "title": "JPCERT/CC 注意喚起（集約ページに掲載されたリンク、本文未開封）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
           "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)｜株式会社メディクト",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
         }
       ]
     },
     {
       "id": "CVE-2026-144980",
       "title": "Movable Typeの情報差異を含む複数脆弱性",
-      "priority": "今日確認",
+      "priority": "利用確認",
       "change": "継続",
       "tags": [
-        "CMS",
-        "Perl"
+        "Movable Type",
+        "CMS"
       ],
-      "summary": "同一のJPCERT英語注意喚起で、情報取得を含み得る複数脆弱性として継続。開発元によるCVE-2026-144980の攻撃観測が記載されている。",
-      "reason": "未認証で機微情報を取得し得るとの位置づけで、攻撃観測が公式注意喚起にある。最終更新は2026-12-22で、対象期間の更新は確認できない。CISA期限は一般企業の義務ではない。",
-      "affected": "CVE-2026-139968と同じ注意喚起の対象版。Cloudは2026-12-22修正済みと記載。個別の影響条件の追加更新は未確認。環境該当は未判定。",
-      "check": "バージョンとData API、mt-data-api.cgiの公開範囲を確認。インターネット到達なら優先して照合。該当断定はしない。",
-      "action": "9.3.3、9.0.13、8.8.9等、開発元が案内する修正版へ更新。暫定策はData API無効化と管理画面・Data APIのアクセス制限。侵害有無は開発元の調査情報で確認。",
-      "verification": "公式確認済み",
+      "summary": "同一の2026-12-24付JPCERT注意喚起題名に含まれるものとして集約ページで継続確認。情報取得の条件と攻撃観測の公式記載は今回未開封のため未確認。",
+      "reason": "前回から継続。対象期間に公式の新規更新は確認できず、悪用の継続や収束も未確認。外部公開や認証要否は公式本文未確認。",
+      "affected": "影響バージョンは不明。利用有無は未判定。影響なしとは断定しない。",
+      "check": "Movable Typeの版数とData APIの有効・公開状態を確認する。クラウド版の適用状況は提供者情報で確認し、該当は断定しない。",
+      "action": "修正版と暫定対策は不明。開発元案内の確認と、不審なData APIアクセスの有無の確認を検討。侵害有無は断定しない。",
+      "verification": "未確認",
       "sources": [
         {
-          "title": "JPCERT/CC Alert JPCERT-AT-2026-0042",
-          "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html",
+          "title": "IPA 注意喚起（集約ページに掲載されたリンク、本文未開封）",
+          "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
           "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)｜株式会社メディクト",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
         }
       ]
     },
     {
       "id": "CVE-2026-125615",
       "title": "Movable TypeのOSコマンドインジェクション",
-      "priority": "今日確認",
+      "priority": "利用確認",
       "change": "継続",
       "tags": [
-        "CMS",
-        "Perl"
+        "Movable Type",
+        "CMS"
       ],
-      "summary": "インストール関連CGIへの未認証のOSコマンド実行として、JPCERT英語注意喚起を継続確認。最終更新は2026-12-10。",
-      "reason": "開発元による攻撃観測が注意喚起に記載されている。対象期間の公式更新は確認できない。後続の2026-12-22修正対象とは別件で、初期修正版だけでは後続問題が残る。",
-      "affected": "注意喚起上、9.3.1以前、9.0.11以前、8.8.7以前（各Advanced含む）、Premiumの対応記載版、3.3以降の未修正版。Cloudは2026-12-01修正済みと記載。PowerCMS影響の詳細は今回未読。環境該当は未判定。",
-      "check": "mt-wizard.cgiの残存と外部到達、稼働版を確認。9.3.2等でも2026-12-22の別脆弱性は残り得るため版を分けて照合。",
-      "action": "この件の修正案内は9.3.2、9.0.12、8.8.8。後続問題も含めるなら9.3.3、9.0.13、8.8.9等を確認。暫定策はmt-wizard.cgi削除。侵害調査は開発元情報を参照。",
-      "verification": "公式確認済み",
+      "summary": "集約ページは2026-12-10付JPCERT注意喚起を継続掲載。対象期間の更新日変更は確認できず、インストール関連CGIの条件は公式本文未開封のため未確認。",
+      "reason": "前回から継続。最終更新を2026-12-10とする前回情報に対し、今回の開封範囲では更新事実を確認できない。悪用状況は未確認。",
+      "affected": "影響バージョンと未認証で到達するかは不明。利用有無は未判定。影響なしとは断定しない。",
+      "check": "版数が12月1日以降の修正版か、インストール関連CGIが残存・公開されていないかを確認する。該当は断定しない。",
+      "action": "修正版と暫定対策は今回未確認。古いインストールCGIの公開有無とアクセスログを確認し、公式案内を直接参照する。侵害有無は断定しない。",
+      "verification": "未確認",
       "sources": [
         {
-          "title": "JPCERT/CC Alert JPCERT-AT-2026-0036",
-          "url": "https://www.jpcert.or.jp/english/at/2026/at260036.html",
+          "title": "JPCERT/CC 注意喚起（集約ページに掲載されたリンク、本文未開封）",
+          "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
           "kind": "公式"
+        },
+        {
+          "title": "最新の注意喚起(IPA・JPCERT/CC)｜株式会社メディクト",
+          "url": "https://www.medict.co.jp/security-alerts/",
+          "kind": "参考"
         }
       ]
     }
   ],
-  "date": "2027-01-01",
-  "generatedAt": "2027-01-01T08:05:59.237Z",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T07:40:27.774Z",
   "model": "grok-4.7",
   "usage": {
-    "inputTokens": 50554,
-    "outputTokens": 7764,
+    "inputTokens": 47023,
+    "outputTokens": 7426,
     "tools": {
       "web_search_calls": 4,
       "x_search_calls": 1,
-      "x_posts_fetched": 5,
+      "x_posts_fetched": 10,
       "x_users_fetched": 0,
       "code_interpreter_calls": 0,
       "file_search_calls": 0,
@@ -93,5 +108,5 @@
       "image_generation_calls": 0
     }
   },
-  "fingerprint": "581d86fd1ed2379efad96b7961fdf3a64c4e0ff14d372aead044dc0043848011"
+  "fingerprint": "1ca901c37b60f73f47b63ab057c314a07e97a84626878b48314f6f0bb63018fe"
 }
